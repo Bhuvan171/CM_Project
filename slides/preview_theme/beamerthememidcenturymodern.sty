@@ -1,0 +1,47 @@
+% Stand-in for the real midcentury-modern theme, ONLY for preview builds on this
+% server (the real template folder is not here). Same file name, so the deck
+% compiles unchanged; looks close to, not identical to, the real template.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthememidcenturymodern}[2026/12/09 preview stand-in]
+
+\RequirePackage{fontspec}
+\RequirePackage{tikz}
+
+% A plain sans that exists on most systems; Fira Sans if the TeX tree has it.
+\IfFontExistsTF{FiraSans-Regular.otf}{%
+  \setsansfont{FiraSans}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]}{%
+  \IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{}}
+
+\setbeamersize{text margin left=1cm, text margin right=1cm}
+\beamertemplatenavigationsymbolsempty
+
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{title}{size=\huge, series=\bfseries}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.35cm}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+  \vspace{0.12cm}{\color{oliveGreen}\rule{1.2cm}{1.2pt}}\par\vspace{0.05cm}}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{\hspace*{1cm}%
+    {\fontsize{6}{7}\selectfont\color{oliveInk!55}\insertshorttitle\hfill
+     \insertframenumber}\hspace*{1cm}}\vskip 0.3cm}
+
+\setbeamertemplate{title page}{%
+  \vfill
+  {\usebeamerfont{title}\color{oliveInk}\inserttitle\par}
+  \vspace{0.3cm}{\color{oliveGreen}\rule{2cm}{2pt}}\par\vspace{0.3cm}
+  {\large\color{oliveInk!75}\insertsubtitle\par}
+  \vspace{0.6cm}
+  {\small\color{oliveInk}\insertauthor\par}
+  {\small\color{oliveInk!65}\insertinstitute\par}
+  \vspace{0.2cm}{\scriptsize\color{oliveInk!55}\insertdate\par}
+  \vfill
+  {\hfill\inserttitlegraphic\par}}
+
+\setbeamertemplate{section page}{%
+  \vfill{\color{oliveGreen}\rule{1.5cm}{2pt}}\par\vspace{0.35cm}
+  {\LARGE\bfseries\color{oliveInk}\insertsection\par}\vspace{0.3cm}
+  {\normalsize\color{oliveInk!65}\tdsectionsub\par}\vfill}

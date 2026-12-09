@@ -1,0 +1,44 @@
+% Stand-in for the template's tdstyle.tex, ONLY for preview builds on this server.
+% Defines the same commands the deck uses: \oliveTheme, \tdsection, \acb, \ac,
+% \code, \aside, \thead, stepflow / \stepcard / \steparrow, and the olive colours.
+\definecolor{oliveGreen}{HTML}{5F7414}
+\definecolor{oliveInk}{HTML}{2A2A24}
+\definecolor{olivePaper}{HTML}{F4F1E8}
+
+\newcommand{\oliveTheme}{%
+  \setbeamercolor{background canvas}{bg=olivePaper}%
+  \setbeamercolor{normal text}{fg=oliveInk}%
+  \setbeamercolor{frametitle}{fg=oliveInk}%
+  \setbeamercolor{structure}{fg=oliveGreen}%
+  \setbeamercolor{alerted text}{fg=oliveGreen}%
+  \setbeamertemplate{itemize item}{\color{oliveGreen}\textbullet}}
+
+\newcommand{\tdsectionsub}{}
+\newcommand{\tdsection}[2]{\renewcommand{\tdsectionsub}{#2}\section{#1}}
+
+\newcommand{\acb}[1]{{\color{oliveGreen}\bfseries #1}}
+\newcommand{\ac}[1]{{\color{oliveGreen}#1}}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\thead}[1]{{\scriptsize\bfseries\color{oliveInk!70}#1}}
+
+\newcommand{\aside}[1]{%
+  \par\vskip 0.6em plus 1fil minus 0.4em
+  {\color{oliveInk!35}\rule{1.5cm}{0.4pt}}\par\vspace{0.15em}
+  {\raggedright\scriptsize\color{oliveInk!70}#1\par}}
+
+% A row of cards with arrows between them.
+\newlength{\stepw}
+\newcounter{stepgroup}
+\newenvironment{stepflow}[1]{%
+  \par\noindent\stepcounter{stepgroup}%
+  \setlength{\stepw}{\dimexpr(\linewidth-0.6cm*\numexpr#1-1\relax)/#1\relax}%
+  \ignorespaces}{\par}
+\newcommand{\stepcard}[3][1]{%
+  \begin{tcolorbox}[enhanced, nobeforeafter, box align=center,
+    width=#1\stepw, equal height group=stepflow\thestepgroup,
+    colback=oliveGreen!6, colframe=oliveGreen!45, boxrule=0.6pt, arc=1.5pt,
+    left=5pt, right=5pt, top=4pt, bottom=4pt]
+    {\small\bfseries\color{oliveGreen}#2\par}\vspace{0.2em}
+    {\scriptsize #3\par}
+  \end{tcolorbox}\ignorespaces}
+\newcommand{\steparrow}{\unskip\makebox[0.6cm]{\color{oliveGreen}$\rightarrow$}\ignorespaces}

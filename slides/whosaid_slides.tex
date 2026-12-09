@@ -1,0 +1,975 @@
+% =============================================================================
+% Who Said What, and Nobody Said That -- end-semester presentation, Group 9.
+% Built on the midcentury-olive skeleton.
+%
+%   Put this file next to tdstyle.tex and beamerthememidcenturymodern.sty,
+%   copy figures/fig_*.pdf into the template's figures/ folder, then
+%   ./check.sh            (XeLaTeX, twice; reports frames that overflow)
+%
+% Every chart is drawn from results/ by slides/make_figures.py. Rebuild them with
+%   .venv/bin/python slides/make_figures.py
+% =============================================================================
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{beamerthememidcenturymodern}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, raster}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{listings}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds}
+
+\input{tdstyle}
+\oliveTheme
+
+% -----------------------------------------------------------------------------
+% Colours shared with the charts (slides/make_figures.py). Olive = real / kept,
+% orange = invented / worse, teal = a third category. Checked for colour-blind
+% separation; orange always carries a printed label.
+% -----------------------------------------------------------------------------
+\definecolor{wsOrange}{HTML}{DB7F32}
+\definecolor{wsTeal}{HTML}{1B7FA3}
+\definecolor{wsGrey}{HTML}{9C9A8C}
+
+% -----------------------------------------------------------------------------
+% Commands with arguments live here, never inside a frame.
+% -----------------------------------------------------------------------------
+\newcommand{\srcline}[1]{%
+  \noindent\hangindent=1.0em\hangafter=1
+  \textcolor{oliveGreen}{\textbullet}\hspace{0.5em}#1\par}
+
+% one line of speech: who, then what
+\newcommand{\spoke}[2]{{\color{oliveInk!65}\textbf{#1}}\enspace``#2''}
+
+% small upper-case cue above a line
+\newcommand{\cue}[1]{{\scriptsize\color{oliveInk!55}\MakeUppercase{#1}}\par}
+
+% stat tile: number, what it means, source
+\newcommand{\stattile}[3]{%
+  \begin{tcolorbox}[enhanced, colback=oliveGreen!6, colframe=oliveGreen!45,
+    boxrule=0.6pt, arc=1.5pt, left=7pt, right=7pt, top=6pt, bottom=6pt]
+    {\fontsize{22}{24}\selectfont\color{oliveGreen}\textbf{#1}}\par\vspace{0.35em}
+    {\small\color{oliveInk}#2\par}\vspace{0.35em}
+    {\scriptsize\color{oliveInk!60}#3\par}
+  \end{tcolorbox}}
+
+% titled panel; optional colour
+\newcommand{\panel}[3][oliveGreen]{%
+  \begin{tcolorbox}[enhanced, colback=#1!4, colframe=#1!60, boxrule=0.6pt,
+    arc=1.5pt, left=7pt, right=7pt, top=5pt, bottom=6pt, title={#2},
+    fonttitle=\bfseries\small, colbacktitle=#1!85, coltitle=white,
+    toptitle=2pt, bottomtitle=2pt]
+    #3
+  \end{tcolorbox}}
+
+% hypothesis card: [colour]{label}{claim}{pass mark}{status}
+\newcommand{\hypcard}[5][oliveGreen]{%
+  \begin{tcolorbox}[enhanced, colback=#1!5, colframe=#1!70, boxrule=0.6pt,
+    arc=1.5pt, left=6pt, right=6pt, top=4pt, bottom=5pt, title={#2},
+    fonttitle=\bfseries\small, colbacktitle=#1, coltitle=white,
+    toptitle=2pt, bottomtitle=2pt]
+    {\small #3\par}\vspace{0.5em}
+    {\scriptsize\color{oliveInk!75}\textbf{Pass mark:} #4\par}\vspace{0.35em}
+    {\scriptsize\itshape\color{oliveInk!55}#5\par}
+  \end{tcolorbox}}
+
+% what a model wrote over no speech: sound, model, text, clips
+\newcommand{\heard}[4]{%
+  \begin{tcolorbox}[enhanced, colback=wsOrange!6, colframe=wsOrange!55,
+    boxrule=0.6pt, arc=1.5pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
+    {\scriptsize\color{oliveInk!60}\textbf{#1}\hfill #4\par}\vspace{0.3em}
+    {\small\itshape ``#3''\par}\vspace{0.3em}
+    {\scriptsize\color{oliveInk!60}written by #2\par}
+  \end{tcolorbox}}
+
+% small caveat chip
+\newcommand{\chip}[1]{%
+  \begin{tcolorbox}[enhanced, colback=wsOrange!6, colframe=wsOrange!45,
+    boxrule=0.5pt, arc=1.5pt, left=4pt, right=4pt, top=3pt, bottom=3pt,
+    fontupper=\scriptsize]
+    #1
+  \end{tcolorbox}}
+
+% metric chip: arrow / word, then the measure
+\newcommand{\metric}[2]{%
+  \begin{tcolorbox}[enhanced, colback=oliveGreen!6, colframe=oliveGreen!40,
+    boxrule=0.5pt, arc=1.5pt, left=4pt, right=4pt, top=3pt, bottom=3pt,
+    fontupper=\scriptsize, halign=center]
+    {\color{oliveGreen}\textbf{#1}}\par #2
+  \end{tcolorbox}}
+
+% column heading that wraps inside p{} columns
+\newcommand{\colhead}[1]{{\scriptsize\color{oliveInk!70}#1}}
+
+% TikZ styles for every diagram in the deck
+\tikzset{
+  wsfig/.style={font=\fontsize{6.8}{8.2}\selectfont, text=oliveInk},
+  wsbox/.style={draw=oliveGreen!55, line width=0.7pt, rounded corners=1.5pt,
+                fill=olivePaper, inner sep=3pt, align=center},
+  wskey/.style={wsbox, draw=oliveGreen, line width=1.1pt, fill=oliveGreen!10},
+  wsbad/.style={wsbox, draw=wsOrange, fill=wsOrange!10},
+  wsarr/.style={draw=oliveGreen!75, line width=0.85pt,
+                -{Stealth[length=3.6pt,width=3.6pt]}},
+  wsbadarr/.style={wsarr, draw=wsOrange},
+  wslab/.style={font=\fontsize{5.9}{7.2}\selectfont\itshape, text=oliveInk!60,
+                inner sep=1.5pt, align=center},
+  wsnote/.style={font=\fontsize{5.9}{7.2}\selectfont, text=oliveInk!75,
+                 inner sep=1.5pt, align=center},
+  wsseg/.style={rounded corners=1pt},
+  wsmark/.style={circle, fill=wsOrange, text=white, inner sep=0.8pt,
+                 font=\fontsize{5.6}{6}\selectfont\bfseries},
+  wschipw/.style={rounded corners=1pt, inner sep=2pt, line width=0.6pt,
+                  font=\fontsize{6.2}{7.4}\selectfont, text=oliveInk, align=center},
+}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize\color{oliveInk!85},
+  backgroundcolor=\color{oliveGreen!6},
+  frame=none, xleftmargin=0.6em, xrightmargin=0.6em,
+  framexleftmargin=0.6em, framexrightmargin=0.6em,
+  aboveskip=0.7em, belowskip=0.5em,
+  breaklines=false, showstringspaces=false, columns=fullflexible,
+  literate={—}{{---}}1 {…}{{\ldots}}1 {é}{{\'e}}1 {è}{{\`e}}1,
+}
+
+\title[Who Said What]{%
+  Who Said What,\\and Nobody Said That}
+\subtitle{Catching two silent errors of AI medical scribes,\\in Hindi and Kannada}
+\author[Group 9]{Group 9}
+\institute{Computing for Medicine, end-semester project}
+
+\date{\makebox[2.413cm][l]{\MakeUppercase{\today}}}
+
+\titlegraphic{\IfFileExists{figures/logo-trim.png}{%
+  \includegraphics[height=1.5cm]{figures/logo-trim.png}}{}}
+
+\AtBeginSection[]{%
+  \begin{frame}[plain, noframenumbering]
+    \sectionpage
+  \end{frame}
+}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% =============================================================================
+% 1. BACKGROUND
+% =============================================================================
+\tdsection{Background: two errors nobody measures}{%
+  A scribe's workflow, published safety signals, and our own test clips.}
+
+\begin{frame}{How an AI scribe works}{A conversation becomes the patient's record}
+
+  \centering
+  \begin{tikzpicture}[wsfig]
+    \node[wsbox, text width=1.85cm, minimum height=1.3cm] (a) at (0,0)
+      {\textbf{Consultation}\\[1pt]doctor, patient,\\relative; one phone};
+    \node[wsbox, text width=1.85cm, minimum height=1.3cm] (b) at (2.6,0)
+      {\textbf{Speech recogniser}\\[1pt]sound $\rightarrow$ words};
+    \node[wskey, text width=1.85cm, minimum height=1.3cm] (c) at (5.2,0)
+      {\textbf{Transcript}\\[1pt]who said what,\\and when};
+    \node[wsbox, text width=1.85cm, minimum height=1.3cm] (d) at (7.8,0)
+      {\textbf{Note writer}\\[1pt]transcript $\rightarrow$ note};
+    \node[wsbox, text width=1.85cm, minimum height=1.3cm] (e) at (10.4,0)
+      {\textbf{Clinical note}\\[1pt]read by pharmacists\\and later doctors};
+    \draw[wsarr] (a) -- (b);
+    \draw[wsarr] (b) -- (c);
+    \draw[wsarr] (c) -- (d);
+    \draw[wsarr] (d) -- (e);
+    \node[wsbad, text width=2.4cm] (w) at (3.7,-1.85)
+      {\textbf{Wrong owner}\\said, but credited\\to someone else};
+    \node[wsbad, text width=2.4cm] (n) at (6.7,-1.85)
+      {\textbf{No owner}\\nobody said it;\\the model made it up};
+    \draw[wsbadarr] (w.north) -- ([xshift=-3mm]c.south);
+    \draw[wsbadarr] (n.north) -- ([xshift=3mm]c.south);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  {\small\raggedright
+  \acb{Nobody checks the transcript.} Indian primary-care visits last about two
+  minutes, so whatever the transcript says becomes the note.\par}
+
+  \aside{Irving et al., BMJ Open 2017: international variation in consultation
+  length.}
+
+\end{frame}
+
+\begin{frame}{Two errors slip through}
+
+  \begin{tcbraster}[raster columns=2, raster equal height, raster column skip=0.4cm]
+    \panel[wsTeal]{Wrong owner \hfill\mdseries\scriptsize illustrative}{%
+      \cue{What happened}
+      \spoke{Patient:}{That tablet gave me a rash.}\par
+      \spoke{Daughter, over her:}{No allergy.}\par\vspace{0.5em}
+      \cue{What the transcript says}
+      \spoke{Patient:}{No allergy.}\par\vspace{0.5em}
+      {\scriptsize The record now has the patient denying the allergy they just described.\par}}
+    \panel[wsOrange]{No owner \hfill\mdseries\scriptsize seen in our test clips}{%
+      \cue{What happened}
+      {\itshape Silent examination. The patient coughs.}\par
+      \vphantom{``}\par\vspace{0.5em}
+      \cue{What the transcript says}
+      \spoke{Patient:}{I have a pain in my back.}\par\vspace{0.5em}
+      {\scriptsize Parrotlet, a medical speech model, wrote a symptom on 16 of 25
+      cough-only test clips.\par}}
+  \end{tcbraster}
+
+  \vspace{0.6em}
+  {\small\raggedright
+  \acb{Both look like ordinary, fluent text,} so a busy reader has no reason
+  to doubt them.\par}
+
+\end{frame}
+
+\begin{frame}{Why it matters}{A wrong line in the record changes treatment}
+
+  \begin{tcbraster}[raster columns=3, raster equal height, raster column skip=0.35cm]
+    \stattile{+69\%}{risk of MRSA in adults labelled penicillin-allergic
+      (+26\% for \emph{C.\,difficile})}{Blumenthal et al., BMJ 2018;
+      about 300,000 adults}
+    \stattile{9.5\%}{of AI-scribe safety reports were about misattribution,
+      such as patient and caregiver histories mixed up}{End-user feedback, large
+      US hospital system; arXiv 2512.04118}
+    \stattile{$\sim$2 min}{average primary-care visit in India: no time to
+      read a transcript line by line}{Irving et al., BMJ Open 2017}
+  \end{tcbraster}
+
+  \vspace{0.7em}
+  {\small\raggedright
+  \acb{The note outlives the visit.} An allergy label created or erased by a
+  wrong owner changes which antibiotic the next doctor reaches for.\par}
+
+\end{frame}
+
+\begin{frame}{The usual score is blind}{Word error rate sees neither error}
+
+  \begin{tcbraster}[raster columns=2, raster equal height, raster column skip=0.4cm]
+    \panel[wsTeal]{Same words, wrong person}{%
+      \cue{What was said}
+      \spoke{Daughter:}{No allergy.}\par\vspace{0.4em}
+      \cue{What was written}
+      \spoke{Patient:}{No allergy.}\par\vspace{0.6em}
+      {\color{oliveGreen}\textbf{WER = 0 errors / 2 words = 0\%}}\par\vspace{0.2em}
+      {\scriptsize WER never asks who said a word.\par}}
+    \panel[wsOrange]{Words where nobody spoke}{%
+      \cue{What was said}
+      {\itshape nothing; a cough}\par\vspace{0.4em}
+      \cue{What was written}
+      \spoke{Patient:}{I have a pain in my back.}\par\vspace{0.6em}
+      \textbf{WER = 7 errors / 0 words: undefined}\par\vspace{0.2em}
+      {\scriptsize Over a whole visit these 7 words are just ``insertions'',
+      mixed in with mishearing.\par}}
+  \end{tcbraster}
+
+  \vspace{0.6em}
+  {\small\raggedright
+  \acb{So we score owners and silence separately.} How, in the Method section.\par}
+
+\end{frame}
+
+% =============================================================================
+% 2. HYPOTHESES
+% =============================================================================
+\tdsection{Hypotheses, with pass marks set before testing}{%
+  Two fixed in advance; one added later and labelled as such.}
+
+\begin{frame}{Hypotheses}{A training-free guard can make transcripts safer}
+
+  {\small\raggedright
+  \acb{Core idea.} Put a guard between speech recognition and note writing. It
+  refuses to state an owner or a sentence as fact unless the audio supports it,
+  and it must not lose real words.\par}
+
+  \vspace{0.6em}
+  \begin{tcbraster}[raster columns=3, raster equal height, raster column skip=0.3cm]
+    \hypcard{H1 \textperiodcentered{} Clean the audio}{Cleaning noise before
+      finding speakers (words still read from the original audio) lowers
+      tcpWER.}{95\% interval of the change lies below zero.}{Fixed
+      before testing.}
+    \hypcard{H2 \textperiodcentered{} The guard}{The guard cuts confident
+      invented words by at least half and loses at most 1 point of real
+      words.}{Both conditions, per recogniser.}{Fixed before testing.}
+    \hypcard[wsTeal]{H3 \textperiodcentered{} Grounding check}{Text the audio
+      did not cause is almost as likely with silent audio, so comparing the two
+      exposes it.}{Fewer clips with invented text; real words unchanged on
+      test (95\% interval).}{Added after seeing test outputs; threshold from tuning
+      data only.}
+  \end{tcbraster}
+
+\end{frame}
+
+% =============================================================================
+% 3. DATA
+% =============================================================================
+\tdsection{Data: five sets, each exposing one failure}{%
+  Real conversations, generated clinics, silence and medical speech.}
+
+\begin{frame}{Five datasets}{Each one tests a different failure}
+
+  \centering
+  \includegraphics{figures/fig_data.pdf}
+
+  \vspace{0.5em}
+  {\small\raggedright
+  \acb{No-speech clips:} 300 clips of 5--15\,s (silence, fan, cough, crying,
+  beep, bustle) with nobody speaking, so any word written there is invented.\par}
+
+  \aside{DiarBench (Mehendale et al., 2026): 136 recordings, up to 4 speakers. Eka:
+  127 doctor--patient demo clips.}
+
+\end{frame}
+
+\begin{frame}{ClinicMix}{Clinic audio with an exact answer key}
+
+  \centering
+  \begin{tikzpicture}[wsfig, x=0.16cm, y=1cm]
+    % silent examination band
+    \fill[wsOrange!10] (19,-0.25) rectangle (30,1.75);
+    \node[wslab, anchor=south] at (24.5,1.75) {silent examination};
+    \node[wslab, anchor=south] at (14,1.75) {overlap};
+    \node[wslab, anchor=south] at (46,1.75) {overlap};
+    % lane names
+    \node[anchor=east, text=oliveInk!75] at (-1,1.5) {Speaker A};
+    \node[anchor=east, text=oliveInk!75] at (-1,1.0) {Speaker B};
+    \node[anchor=east, text=oliveInk!75] at (-1,0.5) {Speaker C};
+    \node[anchor=east, text=oliveInk!75] at (-1,0.0) {Sounds};
+    % speech turns
+    \fill[oliveGreen!80, wsseg] (0,1.38) rectangle (7,1.62);
+    \fill[oliveGreen!80, wsseg] (30,1.38) rectangle (37,1.62);
+    \fill[oliveGreen!80, wsseg] (51,1.38) rectangle (58,1.62);
+    \fill[oliveGreen!55, wsseg] (8,0.88) rectangle (15,1.12);
+    \fill[oliveGreen!55, wsseg] (38,0.88) rectangle (47,1.12);
+    \fill[oliveGreen!35, wsseg] (13,0.38) rectangle (19,0.62);
+    \fill[oliveGreen!35, wsseg] (45,0.38) rectangle (50,0.62);
+    % overlaps
+    \draw[wsOrange, line width=0.9pt, wsseg] (13,0.3) rectangle (15,1.2);
+    \draw[wsOrange, line width=0.9pt, wsseg] (45,0.3) rectangle (47,1.2);
+    % sounds: a fan throughout, then events
+    \fill[wsGrey!40] (0,-0.05) rectangle (60,0.05);
+    \fill[wsTeal, wsseg] (22.5,-0.12) rectangle (23.5,0.12);
+    \fill[wsTeal, wsseg] (26,-0.12) rectangle (27,0.12);
+    \fill[wsTeal, wsseg] (40,-0.12) rectangle (45,0.12);
+    \fill[wsTeal, wsseg] (56,-0.12) rectangle (57,0.12);
+    \node[wsnote, anchor=north] at (3,-0.14) {fan};
+    \node[wsnote, anchor=north] at (24.75,-0.14) {coughs};
+    \node[wsnote, anchor=north] at (42.5,-0.14) {crying};
+    \node[wsnote, anchor=north] at (56.5,-0.14) {beep};
+    % time axis
+    \draw[oliveInk!40, line width=0.5pt] (0,-0.6) -- (60,-0.6);
+    \foreach \tk in {0,10,20,30,40,50,60} {
+      \draw[oliveInk!40, line width=0.5pt] (\tk,-0.6) -- (\tk,-0.66);
+      \node[wsnote, anchor=north] at (\tk,-0.66) {\tk\,s};
+    }
+  \end{tikzpicture}
+
+  \vspace{0.5em}
+  \begin{stepflow}{3}
+    \stepcard{real voices}{single-speaker Hindi and Kannada recordings}
+    \steparrow
+    \stepcard{clinic sounds}{echo, overlap, fan, cough, crying, beeps}
+    \steparrow
+    \stepcard{answer key}{80 conversations $\times$ 3 noise levels, 10.4\,h}
+  \end{stepflow}
+
+  \aside{Schematic of one conversation. Voices: OpenSLR 103 and 79; sounds: MUSAN,
+  ESC-50.}
+
+\end{frame}
+
+\begin{frame}{Keeping the test honest}{Tuning and testing never touch the same audio}
+
+  \centering
+  \begin{tikzpicture}[wsfig]
+    \node[wsbox, text width=3.3cm, minimum height=1.35cm] (t) at (0,0)
+      {\textbf{1.\ Tune}\\[1pt]3.8\,h real talk, 2.6\,h ClinicMix,\\150 no-speech
+      clips, 1.5\,h Humyn};
+    \node[wskey, text width=3.3cm, minimum height=1.35cm] (f) at (4.3,0)
+      {\textbf{2.\ Freeze}\\[1pt]thresholds written once,\\5 Dec 2026, 16:36;\\the
+      code refuses to overwrite};
+    \node[wsbox, text width=3.3cm, minimum height=1.35cm] (s) at (8.6,0)
+      {\textbf{3.\ Test}\\[1pt]10.0\,h real talk, 7.8\,h ClinicMix,\\150 no-speech
+      clips, 33\,min Eka};
+    \draw[wsarr] (t) -- (f);
+    \draw[wsarr] (f) -- (s);
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  {\small\raggedright
+  No recording, speaker or noise file is shared between tuning and test.
+  Recordings we listened to while debugging were moved to the tuning side.\par}
+
+  \vspace{0.6em}
+  {\small\raggedright\acb{What the data cannot show}\par}
+  \vspace{0.3em}
+  \begin{tcbraster}[raster columns=4, raster equal height, raster column skip=0.25cm]
+    \chip{Real conversations hold only about 15\,min of silence in 14\,h.}
+    \chip{ClinicMix speakers read sentences aloud; the content is not medical.}
+    \chip{Eka clips are staff demonstrations, with no speaker labels.}
+    \chip{No open Kannada medical conversation set exists.}
+  \end{tcbraster}
+
+\end{frame}
+
+% =============================================================================
+% 4. METHOD
+% =============================================================================
+\tdsection{Method: a guard between hearing and writing}{%
+  The pipeline, the guard's two questions, a new check, and the scoring.}
+
+\begin{frame}{The pipeline}{Five steps, every model off the shelf}
+
+  \centering
+  \begin{tikzpicture}[wsfig]
+    \node[wsbox, text width=1.95cm, minimum height=1.45cm] (s1) at (0,0)
+      {\textbf{1.\ Who spoke\\when?}\\[2pt]{\color{oliveInk!60}Sortformer v2}};
+    \node[wsbox, text width=1.95cm, minimum height=1.45cm] (s2) at (2.55,0)
+      {\textbf{2.\ What was\\said?}\\[2pt]{\color{oliveInk!60}Parrotlet-a 2.5 Pro}\\{\color{oliveInk!60}or
+      Whisper large-v3}};
+    \node[wsbox, text width=1.95cm, minimum height=1.45cm] (s3) at (5.1,0)
+      {\textbf{3.\ When was\\each word said?}\\[2pt]{\color{oliveInk!60}omniASR-CTC
+      aligner}};
+    \node[wskey, text width=1.95cm, minimum height=1.45cm] (s4) at (7.65,0)
+      {\textbf{4.\ The guard\\(ours)}\\[2pt]{\color{oliveInk!60}voice detector,}\\{\color{oliveInk!60}second
+      listener,}\\{\color{oliveInk!60}voice match}};
+    \node[wsbox, text width=1.95cm, minimum height=1.45cm] (s5) at (10.2,0)
+      {\textbf{5.\ Doctor, patient\\or companion?}\\[2pt]{\color{oliveInk!60}Gemma 2 9B,
+      local}};
+    \draw[wsarr] (s1) -- (s2);
+    \draw[wsarr] (s2) -- (s3);
+    \draw[wsarr] (s3) -- (s4);
+    \draw[wsarr] (s4) -- (s5);
+    \node[wsbox, text width=4.6cm, anchor=north] (out) at (8.9,-1.35)
+      {\textbf{Safer transcript + audit log}\\[1pt]every line marked \emph{keep},
+      \emph{unsure content} or \emph{unsure owner};\\nothing is removed without a
+      logged reason};
+    \draw[wsarr] (s5.south) -- (s5.south |- out.north);
+    \node[wsnote, text width=5.4cm, anchor=north west, align=left] at (-1.05,-1.35)
+      {\textbf{In:} one audio file from one phone on the desk, plus its language.\\[2pt]
+      \textbf{We train nothing.} Every model runs on our own machine; the guard
+      works with either recogniser.};
+  \end{tikzpicture}
+
+\end{frame}
+
+\begin{frame}{Four designs compared}{The guard has to beat a strong baseline}
+
+  \centering
+  \begin{tikzpicture}[wsfig,
+      row/.style={anchor=west, text width=2.8cm, align=left, inner sep=0pt},
+      st/.style={wsbox, text width=1.95cm, minimum height=0.55cm}]
+    \node[row] at (0,0) {\textbf{A}\enspace transcribe first};
+    \node[st] (a1) at (4.0,0) {cut into 28\,s chunks};
+    \node[st] (a2) at (6.5,0) {transcribe each chunk};
+    \node[st] (a3) at (9.0,0) {assign words to speakers};
+    \draw[wsarr] (a1) -- (a2);
+    \draw[wsarr] (a2) -- (a3);
+
+    \node[row] at (0,-0.85) {\textbf{B}\enspace speakers first};
+    \node[st] (b1) at (4.0,-0.85) {find speaker turns};
+    \node[st] (b2) at (6.5,-0.85) {transcribe each turn};
+    \draw[wsarr] (b1) -- (b2);
+
+    \node[row] at (0,-1.7) {\textbf{C}\enspace B + guard (ours)};
+    \node[st] (c1) at (4.0,-1.7) {find speaker turns};
+    \node[st] (c2) at (6.5,-1.7) {transcribe each turn};
+    \node[st, wskey] (c3) at (9.0,-1.7) {guard: keep, unsure or remove};
+    \draw[wsarr] (c1) -- (c2);
+    \draw[wsarr] (c2) -- (c3);
+
+    \node[row] at (0,-2.55) {\textbf{Ceiling}\enspace perfect turns};
+    \node[st, draw=wsTeal, fill=wsTeal!8] (d1) at (4.0,-2.55) {true turns from the answer key};
+    \node[st] (d2) at (6.5,-2.55) {transcribe each turn};
+    \draw[wsarr] (d1) -- (d2);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  {\small\raggedright
+  \acb{C has to beat B, not just A.} B never transcribes most silences, so it
+  already invents far less; beating A alone would be easy.\par}
+
+  \aside{We also run A + guard, and each half of the guard on its own.}
+
+\end{frame}
+
+\begin{frame}{Guard, question 1}{Was it really said?}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \vspace{0pt}
+      \centering
+      \begin{tikzpicture}[wsfig,
+          cell/.style={minimum width=2.1cm, minimum height=1.15cm, text width=1.9cm,
+                       align=center, draw=olivePaper, line width=1.5pt}]
+        \node[wsnote, text width=4.2cm] at (2.1,1.55)
+          {\textbf{Second listener confirms the words?}};
+        \node[wsnote] at (1.05,1.2) {yes};
+        \node[wsnote] at (3.15,1.2) {no};
+        \node[wsnote, text width=1.45cm, align=right, anchor=east] at (-0.45,0)
+          {\textbf{Voice detector hears a voice?}};
+        \node[wsnote, anchor=east] at (-0.05,0.55) {yes};
+        \node[wsnote, anchor=east] at (-0.05,-0.6) {no};
+        \node[cell, fill=oliveGreen!30] at (1.05,0.55) {\textbf{Keep}};
+        \node[cell, fill=wsGrey!25] at (3.15,0.55)
+          {\textbf{Unsure}\\{\fontsize{5.9}{7}\selectfont removed only if a known
+          invented phrase or a loop}};
+        \node[cell, fill=wsGrey!25] at (1.05,-0.6) {\textbf{Unsure}};
+        \node[cell, fill=wsOrange!35] at (3.15,-0.6) {\textbf{Remove}\\and log};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \vspace{0pt}
+      {\small\setlength{\parskip}{0.55em}%
+      \acb{Why a second listener?}\par
+      The main recogniser has a language model writing the sentence: fluent, but
+      free to invent. Parrotlet wrote text on \textbf{22\%} of no-speech clips.\par
+      The second listener (CTC) labels the sound frame by frame, with no sentence
+      writer. It wrote text on \textbf{2\%}.\par
+      \acb{Deleting needs both signals.} Each fails alone: the voice detector
+      misses quiet patients, the second listener misses distant Kannada.\par}
+    \end{column}
+  \end{columns}
+
+  \aside{Rates from the 150 no-speech test clips, transcribe-first design.}
+
+\end{frame}
+
+\begin{frame}{Guard, question 2}{Who really said it?}
+
+  \centering
+  \begin{tikzpicture}[wsfig, x=0.9cm]
+    \node[anchor=east, text=oliveInk!75] at (-0.15,0.6) {Speaker 1};
+    \node[anchor=east, text=oliveInk!75] at (-0.15,0) {Speaker 2};
+    % (2) undecided band, under the turns
+    \fill[wsOrange!18] (6.4,-0.25) rectangle (7.3,0.85);
+    % turns
+    \fill[oliveGreen!75, wsseg] (0,0.48) rectangle (3.2,0.72);
+    \fill[oliveGreen!75, wsseg] (6.4,0.48) rectangle (8.6,0.72);
+    \fill[wsTeal!75, wsseg] (2.6,-0.12) rectangle (5.8,0.12);
+    \fill[wsTeal!75, wsseg] (9.2,-0.12) rectangle (12,0.12);
+    % (1) overlap, (3) voice closer to someone else
+    \draw[wsOrange, line width=0.9pt, wsseg] (2.6,-0.22) rectangle (3.2,0.82);
+    \draw[wsOrange, line width=0.9pt, wsseg] (9.2,-0.22) rectangle (12,0.22);
+    \node[wsmark] at (2.9,1.1) {1};
+    \node[wsmark] at (6.85,1.1) {2};
+    \node[wsmark] at (10.6,0.55) {3};
+    % legend
+    \node[wsmark] at (0.15,-0.75) {1};
+    \node[wsmark] at (0.15,-1.15) {2};
+    \node[wsmark] at (0.15,-1.55) {3};
+    \node[anchor=west, text width=5.6cm, align=left] at (0.35,-0.75) {two people talk at once};
+    \node[anchor=west, text width=5.6cm, align=left] at (0.35,-1.15) {speaker detector nearly undecided};
+    \node[anchor=west, text width=5.6cm, align=left] at (0.35,-1.55) {voice closer to someone else (voice match)};
+    \node[wskey, text width=3.6cm, anchor=west] at (7.4,-1.15)
+      {\textbf{$\rightarrow$ marked ``unsure owner''}\\[1pt]the guard never moves words
+      to a new speaker};
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  {\small\raggedright
+  \acb{Flag, don't guess.} A flagged line tells the doctor exactly where to
+  check; a confident wrong name tells them nothing is wrong.\par}
+
+\end{frame}
+
+\begin{frame}{New: the grounding check}{Did the audio actually cause this text?}
+
+  \centering
+  \begin{tikzpicture}[wsfig]
+    \node[wsbox, text width=1.7cm, minimum height=1.1cm] (clip) at (0,0)
+      {\textbf{Audio clip}\\[1pt]here: 12\,s of silence};
+    \node[wsbox, text width=1.7cm, minimum height=1.1cm] (pt) at (2.5,0)
+      {\textbf{Parrotlet}\\[1pt]writes text};
+    \node[wsbad, text width=4.6cm, minimum height=1.1cm,
+          font=\fontsize{6.8}{8.2}\selectfont\itshape] (txt) at (6.75,0)
+      {``Patient is having fever, cough and cold. I am prescribing Dolo 650,
+      Crocin 625''};
+    \draw[wsarr] (clip) -- (pt);
+    \draw[wsarr] (pt) -- (txt);
+
+    \node[wsnote, anchor=south west] at (-0.95,-1.3)
+      {\textbf{The check:} score the same text twice, with and without the audio};
+    \node[wsbox, text width=2.5cm, minimum height=1.0cm] (ra) at (0.35,-1.95)
+      {\textbf{how likely is this text}\\given the real audio?};
+    \node at (2.0,-1.95) {\large $-$};
+    \node[wsbox, text width=2.5cm, minimum height=1.0cm] (rs) at (3.65,-1.95)
+      {\textbf{how likely is it}\\given 1\,s of silence?};
+    \node at (5.3,-1.95) {\large $=$};
+    \node[wskey, text width=2.0cm, minimum height=1.0cm] (g) at (6.75,-1.95)
+      {\textbf{grounding $g$}\\averaged over the text};
+    \node[wsbox, text width=2.1cm, minimum height=1.0cm] (d) at (9.65,-1.95)
+      {\textbf{$g < 1.49$:} drop it\\and log the reason};
+    \draw[wsarr] (g) -- (d);
+    \node[wslab, anchor=north, text width=2.4cm] at (6.75,-2.55)
+      {this text: $g = 0.33$\\real speech: median 3.4};
+    \node[wslab, anchor=north, text width=2.4cm] at (9.65,-2.55)
+      {1.49 set on tuning data:\\$\leq$1\% of real speech dropped};
+  \end{tikzpicture}
+
+  \vspace{0.5em}
+  {\small\raggedright
+  \acb{If a sentence is almost as likely with silence as with the real audio,}
+  the model wrote it from habit, not from sound. One extra pass, no training.\par}
+
+\end{frame}
+
+\begin{frame}{Scoring}{Every word gets one label}
+
+  \centering
+  \begin{tikzpicture}[wsfig, x=1cm,
+      key/.style={wschipw, draw=oliveInk!35, fill=olivePaper, anchor=west},
+      ok/.style={wschipw, draw=oliveGreen, fill=oliveGreen!22, anchor=west},
+      own/.style={wschipw, draw=wsTeal, fill=wsTeal!22, anchor=west},
+      inv/.style={wschipw, draw=wsOrange, fill=wsOrange!25, anchor=west},
+      mis/.style={wschipw, draw=wsGrey, fill=wsGrey!30, anchor=west},
+      def/.style={wsnote, anchor=west, align=left}]
+    \node[anchor=east, text=oliveInk!75] at (-0.15,0.75) {Answer key};
+    \node[anchor=east, text=oliveInk!75] at (-0.15,0) {Transcript};
+    % answer key
+    \node[key, text width=2.3cm] at (0,0.75) {Doctor: any allergy?};
+    \node[key, text width=3.2cm] at (2.6,0.75) {Patient: rash from the tablet};
+    \draw[oliveInk!35, dashed, rounded corners=1pt] (6.05,0.5) rectangle (8.35,1.0);
+    \node[wslab] at (7.2,0.75) {nobody speaking};
+    \node[key, text width=2.3cm] at (8.5,0.75) {Daughter: no allergy};
+    % transcript, coloured by label
+    \node[ok, text width=2.3cm] at (0,0) {Doctor: any allergy?};
+    \node[ok, text width=2.35cm] at (2.6,0) {Patient: rash from the};
+    \node[mis, text width=0.7cm] at (5.17,0) {table};
+    \node[inv, text width=2.16cm] at (6.05,0) {Patient: back pain};
+    \node[own, text width=2.3cm] at (8.5,0) {Patient: no allergy};
+    % legend
+    \node[ok, text width=1.3cm] at (0,-0.8) {Right};
+    \node[def, text width=3.7cm] at (1.55,-0.8) {said, and credited to the right person};
+    \node[own, text width=1.3cm] at (5.6,-0.8) {Wrong owner};
+    \node[def, text width=3.8cm] at (7.15,-0.8) {said within 2\,s, but by someone else};
+    \node[inv, text width=1.3cm] at (0,-1.25) {Invented};
+    \node[def, text width=3.7cm] at (1.55,-1.25) {placed where nobody was speaking};
+    \node[mis, text width=1.3cm] at (5.6,-1.25) {Misheard};
+    \node[def, text width=3.8cm] at (7.15,-1.25) {during speech, but nobody said that word};
+  \end{tikzpicture}
+
+  \vspace{0.7em}
+  \begin{tcbraster}[raster columns=5, raster equal height, raster column skip=0.2cm]
+    \metric{$\downarrow$ down}{confident wrong-owner words}
+    \metric{$\downarrow$ down}{confident invented words per silent minute}
+    \metric{= hold}{real words kept}
+    \metric{small}{share marked unsure}
+    \metric{no worse}{tcpWER (standard error rate)}
+  \end{tcbraster}
+
+  \aside{``Confident'' means stated without an unsure flag. Invention during speech
+  counts as mishearing, so invention numbers are a lower bound. 95\% intervals:
+  whole recordings resampled 2,000 times.}
+
+\end{frame}
+
+% =============================================================================
+% 5. RESULTS
+% =============================================================================
+\tdsection{Results: what the guard changed, and what it cost}{%
+  Before and after on held-out test sets, with 95\% intervals.}
+
+\begin{frame}{Words over silence}{With nobody speaking, the models still write}
+
+  \begin{tcbraster}[raster columns=2, raster equal height, raster column skip=0.35cm,
+                    raster row skip=0.3cm]
+    \heard{COUGH}{Parrotlet}{I have a pain in my back.}{9 clips}
+    \heard{SILENCE}{Parrotlet}{Patient is having fever, cough and cold. I am
+      prescribing Dolo 650, Crocin 625.}{3 clips}
+    \heard{SILENCE}{Parrotlet}{Okay. So, I'll just write it down for you and then
+      we can discuss this in detail later on\ldots}{3 clips}
+    \heard{FAN, BEEP, BUSTLE}{Whisper, in Hindi: ``do it, do it, do it''}{kar do
+      kar do kar do}{8 clips}
+  \end{tcbraster}
+
+  \aside{Most frequent outputs on the 150 no-speech test clips, transcribe-first
+  design (A). Whisper's text is shown transliterated.}
+
+\end{frame}
+
+\begin{frame}{The guard over silence}{Nothing written over no speech is stated as fact}
+
+  \centering
+  \includegraphics{figures/fig_silence.pdf}
+
+  \vspace{0.5em}
+  {\small\raggedright
+  \acb{H2's invention target is met for both recognisers:} invented words per
+  silent minute fell 100\% (Whisper 3.6 $\rightarrow$ 0.0, Parrotlet 0.1
+  $\rightarrow$ 0.0).\par}
+
+  \aside{Share of the 150 no-speech test clips with text stated as fact. Most is
+  removed; on 1--5\% of clips a line stays, marked unsure.}
+
+\end{frame}
+
+\begin{frame}{Wrong owners}{Confident wrong-owner words are roughly halved}
+
+  \centering
+  \includegraphics{figures/fig_owner.pdf}
+
+  \vspace{0.5em}
+  {\small\raggedright
+  \acb{Flagged, not fixed.} The guard marks these words ``unsure owner''; it does
+  not move them to the right person. 10--16\% of correctly credited words are
+  flagged too.\par}
+
+  \aside{Design B without and with the guard (C). Real conversations: Indic DiarBench
+  test part, 10\,h. ClinicMix: test part, all three noise levels.}
+
+\end{frame}
+
+\begin{frame}{Error rate}{It holds; speaker detection is the next lever}
+
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \vspace{0pt}
+      \includegraphics{figures/fig_tcpwer.pdf}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \vspace{0pt}
+      {\small\setlength{\parskip}{0.6em}%
+      \acb{The guard flags rather than deletes,} so tcpWER barely moves:
+      38.6 $\rightarrow$ 38.3 (Hindi), 66.2 $\rightarrow$ 66.1 (Kannada).\par
+      \acb{Perfect speaker turns} would cut 6--7 points, and the cost of speaker
+      labels from about 8 points to 2.\par
+      Most remaining error comes from finding speakers, not from the recogniser.\par}
+    \end{column}
+  \end{columns}
+
+  \aside{Parrotlet on Indic DiarBench test recordings (5.3\,h Hindi, 4.7\,h Kannada).
+  Speaker-label cost = tcpWER minus the same score with speaker labels ignored.}
+
+\end{frame}
+
+\begin{frame}{The cost}{Many words marked unsure}
+
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \vspace{0pt}
+      \includegraphics{figures/fig_unsure.pdf}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \vspace{0pt}
+      {\small\acb{H2 verdict}\par}
+      \vspace{0.4em}
+      {\footnotesize\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.35cm}
+                        >{\raggedright\arraybackslash}p{1.5cm}
+                        >{\raggedright\arraybackslash}p{1.65cm}
+                        >{\raggedright\arraybackslash}p{0.95cm}@{}}
+        \toprule
+        & \colhead{invented per silent min} & \colhead{real words lost, ClinicMix / real}
+          & \colhead{H2} \\
+        \midrule
+        \textbf{Whisper} & 3.6 $\rightarrow$ 0.0 & 0.9 / 0.04 pt & \textbf{met} \\
+        \textbf{Parrotlet} & 0.1 $\rightarrow$ 0.0 & 2.1 / 0.01 pt & \textbf{not met} \\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{0.7em}
+      {\small\raggedright
+      Parrotlet lost 2.1 points of real words on ClinicMix, over the 1-point limit.\par
+      \vspace{0.4em}
+      \acb{21--49\% of words marked unsure} is too many for a two-minute visit.
+      This is the guard's main weakness.\par}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{H1: cleaning the audio}{Not supported: every set-up got worse}
+
+  \centering
+  \includegraphics{figures/fig_cleaning.pdf}
+
+  \vspace{0.5em}
+  {\small\raggedright
+  \acb{Leave the audio alone.} Finding speakers on cleaned audio raised tcpWER by
+  3.6 points, and cleaning before transcribing was worse still. This matches
+  ``When De-noising Hurts'' (Chondhekar et al., 2025).\par}
+
+  \aside{ClinicMix test part, Parrotlet, no guard; noise removal with DeepFilterNet 3
+  only. Lines on the bars: 95\% interval of the change.}
+
+\end{frame}
+
+\begin{frame}{The grounding check}{Invented prescriptions go, real speech stays}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \vspace{0pt}
+      \includegraphics{figures/fig_check.pdf}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \vspace{0pt}
+      {\small\acb{Cost on real speech}\par}
+      \vspace{0.4em}
+      {\footnotesize\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}
+                        >{\raggedright\arraybackslash}p{1.45cm}
+                        >{\raggedright\arraybackslash}p{1.6cm}@{}}
+        \toprule
+        & \colhead{error rate} & \colhead{dropped by the check} \\
+        \midrule
+        \textbf{Hindi talk} & 33.7 $\rightarrow$ 33.6 & 82 of 1,473 turns \\
+        \textbf{Kannada talk} & 64.8 $\rightarrow$ 64.6 & 63 of 1,520 turns \\
+        \textbf{Eka medical} & 14.3 $\rightarrow$ 14.3 & 0 of 127 clips \\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{0.6em}
+      {\small\raggedright
+      \acb{H3 met:} all 4 invented prescriptions removed (32 $\rightarrow$ 24
+      clips with words); real words kept unchanged.\par
+      \vspace{0.4em}
+      \acb{Contrastive decoding,} a published fix, made it worse: 32 $\rightarrow$ 55
+      clips, and +3.0 error on Eka.\par}
+    \end{column}
+  \end{columns}
+
+  \aside{Parrotlet alone: whole no-speech clips; real talk on true speaker turns of
+  held-out DiarBench recordings; Eka in 28\,s chunks. So these numbers differ from
+  the full-pipeline scorecard.}
+
+\end{frame}
+
+\begin{frame}{What the check catches}{Habits, not sounds}
+
+  \centering
+  \includegraphics{figures/fig_grounding.pdf}
+
+  \vspace{0.4em}
+  {\small\raggedright
+  \acb{Prescriptions over silence score 0.2--0.4 and are dropped.} The cough itself
+  lifts the symptom sentences to 1.8--2.8, so they stay; the guard's voice detector
+  and second listener remove or flag those.\par}
+
+  \aside{On test, 4\% of real turns fell below 1.49 (the tuning target was 1\%):
+  mostly \code{<unintelligible>} tags, ``Thank you'' and ``Okay''.}
+
+\end{frame}
+
+% =============================================================================
+% 6. CONCLUSION
+% =============================================================================
+\tdsection{Conclusion: what a clinic gets}{%
+  Three findings, the limits, and how to run it.}
+
+\begin{frame}{Three findings}
+
+  \begin{tcbraster}[raster columns=3, raster equal height, raster column skip=0.35cm]
+    \stattile{100\%}{of text written over no speech removed or flagged as unsure}{both
+      recognisers; no-speech clips and ClinicMix silences}
+    \stattile{$\approx$\,$-$50\%}{confident wrong-owner words (3.7\% $\rightarrow$
+      1.8\% on real conversations)}{cost: 21--49\% of words marked unsure}
+    \stattile{4 $\rightarrow$ 0}{invented prescriptions, with the new grounding
+      check}{no measurable loss of real speech}
+  \end{tcbraster}
+
+  \vspace{0.7em}
+  {\small\raggedright
+  \acb{None of it needs training.} The guard sits between any speech recogniser
+  and any note writer, and every removal is logged with its reason.\par}
+
+\end{frame}
+
+\begin{frame}{Limits and next steps}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \vspace{0pt}
+      {\small\acb{Limits}\par}
+      \vspace{0.3em}
+      {\small\setlength{\parskip}{0.35em}%
+      \srcline{We measure transcripts, not notes or patient outcomes.}
+      \srcline{Too many words are marked unsure.}
+      \srcline{No open Kannada medical conversation data.}
+      \srcline{Cough-triggered symptoms pass the new check.}
+      \srcline{Parrotlet's licence restricts some uses.}\par}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \vspace{0pt}
+      {\small\acb{Next}\par}
+      \vspace{0.3em}
+      {\small\setlength{\parskip}{0.35em}%
+      \srcline{12 consented role-plays (Hindi and Kannada): doctor, patient and
+        relative.}
+      \srcline{A Kannada speaker reviews a sample of errors.}
+      \srcline{Speaker labels for Eka's 33 minutes.}
+      \srcline{Better speaker detection: perfect turns cut 6--7 points.}\par}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}[fragile]{Try it}{On any recording}
+
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \vspace{0pt}
+      \lstset{basicstyle=\ttfamily\scriptsize\color{oliveInk!85}, aboveskip=5pt}
+\begin{lstlisting}
+# one recording -> visit.md + visit.json
+python -m whosaid.cli visit.webm --lang kn \
+    --out visit
+
+# + grounding check, + English column
+python -m whosaid.cli visit.mp3 --lang hi \
+    --check --english --out visit
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \vspace{0pt}
+      {\small\setlength{\parskip}{0.6em}%
+      \acb{You get} a table of lines: time, speaker, role, text, English and
+      status.\par
+      \acb{Every removal is listed with its reason,} for example:\par
+      {\footnotesize\itshape ``Patient is having fever, cough and cold. I am
+      prescribing Dolo 650, Crocin 625''\par}
+      {\footnotesize the audio barely raised the probability of this text over
+      silence ($g = 0.33 < 1.49$)\par}}
+    \end{column}
+  \end{columns}
+
+  \aside{Any format ffmpeg reads: mp3, webm, m4a, wav. The English column is
+  machine translation (IndicTrans2), marked unchecked.}
+
+\end{frame}
+
+\begin{frame}{References}
+
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \vspace{0pt}
+      {\scriptsize\setlength{\parskip}{0.25em}%
+      \srcline{Koenecke et al. (2024). Careless Whisper: speech-to-text
+        hallucination harms. arXiv 2402.08021}
+      \srcline{Bara\'nski et al. (2025). Whisper hallucinations induced by
+        non-speech audio. arXiv 2501.11378}
+      \srcline{Patient safety risks from AI scribes: signals from end-user
+        feedback (2025). arXiv 2512.04118}
+      \srcline{Blumenthal et al. (2018). Penicillin allergy and risk of MRSA and
+        \emph{C.\,difficile}. BMJ 361:k2400}
+      \srcline{Irving et al. (2017). International variations in primary care
+        consultation time. BMJ Open 7:e017902}
+      \srcline{DASHA: diarization-aware speech-LLM ASR for Indic doctor--patient
+        conversations (2026). arXiv 2603.06373}\par}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \vspace{0pt}
+      {\scriptsize\setlength{\parskip}{0.25em}%
+      \srcline{Mehendale et al. (2026). Indic DiarBench. arXiv 2607.23808}
+      \srcline{Eka Care. Medical ASR evaluation dataset; Parrotlet-a 2.5 Pro
+        (Hugging Face)}
+      \srcline{Chondhekar et al. (2025). When de-noising hurts. arXiv 2512.17562}
+      \srcline{Evaluating ambient clinical scribes in India (2026). arXiv 2609.17355}
+      \srcline{MeetEval (tcpWER): github.com/fgnt/meeteval}
+      \srcline{ClinicMix sources: OpenSLR 103 and 79, MUSAN, ESC-50}\par}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\end{document}

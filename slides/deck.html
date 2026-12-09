@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<!--
+  Who Said What, and Nobody Said That: the slide deck as HTML, printed to PDF by
+  slides/build_pdf.sh with headless Chromium (no LaTeX needed). Same content as
+  slides/whosaid_slides.tex. Pages are 160 x 90 mm, like a 16:9 beamer deck.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who Said What, and Nobody Said That</title>
+<style>
+:root{
+  --olive:#5F7414; --olive-d:#46560C; --ink:#2A2A26; --paper:#F8F6F2; --cream:#F1E8CC;
+  --orange:#DB7F32; --orange-d:#A3561B; --teal:#1B7FA3; --teal-d:#155F79; --grey:#9C9A8C;
+}
+@page{size:160mm 90mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Nimbus Sans","Liberation Sans",Arial,sans-serif;color:var(--ink);
+  font-size:10pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{body{background:#cfccc2}}
+p{margin:0}
+b,strong{font-weight:700}
+.gothic{font-family:"URW Gothic","TeX Gyre Adventor",sans-serif}
+
+/* ---------- frame: title band, body, footer, progress line ---------- */
+.slide{width:160mm;height:90mm;background:var(--paper);position:relative;display:flex;flex-direction:column;
+  overflow:hidden;break-after:page;padding-bottom:7.5mm}
+@media screen{.slide{margin:6mm auto;box-shadow:0 1px 5px rgba(0,0,0,.25)}}
+.band{flex:0 0 auto;min-height:13.9mm;background:var(--olive);padding:2.4mm 7mm 2.3mm;margin-bottom:3.5mm;
+  display:flex;flex-direction:column;justify-content:center}
+.band h2{font-family:"URW Gothic","TeX Gyre Adventor",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.07em;font-size:12.5pt;line-height:1.15;color:var(--cream);margin:0}
+.band p{font-size:9pt;line-height:1.2;color:color-mix(in srgb,var(--cream) 90%,var(--olive));margin-top:.5mm}
+.main{flex:1 1 auto;min-height:0;padding:0 7mm;display:flex;flex-direction:column;justify-content:safe center}
+img{max-width:100%;height:auto}
+.aside{flex:0 0 auto;font-size:7pt;line-height:1.25;margin:1.8mm 7mm 0;padding-top:1.1mm;position:relative;
+  color:color-mix(in srgb,var(--ink) 70%,var(--paper))}
+.aside::before{content:"";position:absolute;top:0;left:0;width:15mm;
+  border-top:.4pt solid color-mix(in srgb,var(--ink) 35%,var(--paper))}
+.foot{position:absolute;left:7mm;right:7mm;bottom:2.3mm;display:grid;grid-template-columns:1fr auto 1fr;
+  font-size:5.2pt;color:color-mix(in srgb,var(--ink) 55%,var(--paper))}
+.foot .pn{text-align:right}
+.foot .pn b{color:var(--ink)}
+.prog{position:absolute;left:0;bottom:0;height:.6mm;background:var(--olive)}
+
+/* ---------- title page ---------- */
+.titlep{padding:0}
+.tband{height:73.8mm;background:var(--olive);color:var(--cream);display:flex;flex-direction:column;
+  align-items:flex-end;text-align:right;padding:10.5mm 10mm 0;font-family:"URW Gothic","TeX Gyre Adventor",sans-serif}
+.tband h1{font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:20pt;line-height:1.15;margin:0}
+.tband .sub{text-transform:uppercase;letter-spacing:.09em;font-size:8.2pt;margin-top:2mm}
+.tband .r{width:20mm;height:.6pt;background:var(--cream);margin:7mm 0 5.5mm}
+.tband .who{text-transform:uppercase;letter-spacing:.1em;font-size:10pt}
+.tband .inst{text-transform:uppercase;letter-spacing:.1em;font-size:7.3pt;margin-top:1.6mm}
+.tband .date{text-transform:uppercase;letter-spacing:.14em;font-size:5.8pt;margin-top:2.6mm}
+.scan{position:absolute;top:77.2mm;height:9.6mm;
+  background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--olive) 60%,var(--paper)) 0 .35pt,transparent .35pt 1.9mm)}
+.stamp{position:absolute;left:129mm;top:78.3mm;width:21mm;height:7mm;border:.6pt solid var(--olive);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:"URW Gothic","TeX Gyre Adventor",sans-serif;
+  text-transform:uppercase;letter-spacing:.14em;font-size:5.8pt;color:var(--olive);transform:rotate(-4deg)}
+
+/* ---------- section pages ---------- */
+.divider{padding:0 12mm 0 17mm;justify-content:center}
+.stripes{position:absolute;left:0;top:0;bottom:0;width:6mm;
+  background:linear-gradient(to right,var(--olive) 0 4.6mm,color-mix(in srgb,var(--olive) 40%,var(--paper)) 4.6mm 6mm)}
+.divider .sn{font-size:10pt;letter-spacing:.03em;color:color-mix(in srgb,var(--olive) 50%,var(--paper));margin:12mm 0 1.5mm}
+.divider h1{font-family:"URW Gothic","TeX Gyre Adventor",sans-serif;font-weight:600;font-size:21pt;line-height:1.12;
+  letter-spacing:.01em;color:var(--olive);margin:0;max-width:128mm}
+.divider .ds{font-size:10.5pt;color:color-mix(in srgb,var(--ink) 60%,var(--paper));margin-top:3mm;max-width:122mm}
+
+/* ---------- text ---------- */
+.acb{color:var(--olive);font-weight:700}
+.lead{font-size:10pt;margin-top:3mm}
+.fn{font-size:9pt}.sc{font-size:8pt}
+.code{font-family:"DejaVu Sans Mono",monospace;font-size:.92em}
+.center{display:flex;justify-content:center}
+.cols{display:flex;gap:4mm;align-items:flex-start}
+.cols>div{min-width:0}
+.src{padding-left:3.6mm;text-indent:-3.6mm;margin-bottom:1mm}
+.src::before{content:"\2013";color:var(--olive);display:inline-block;width:3.6mm;text-indent:0}
+
+/* ---------- blocks, after the template: tinted title band, tinted body ---------- */
+.grid{display:grid;align-items:stretch}
+.g2{grid-template-columns:1fr 1fr;gap:4mm}
+.g3{grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.g4{grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.g5{grid-template-columns:repeat(5,1fr);gap:2mm}
+.panel,.hyp{--c:var(--olive);--cd:var(--olive-d);background:color-mix(in srgb,var(--c) 10%,var(--paper))}
+.panel.or,.hyp.or{--c:var(--orange);--cd:var(--orange-d)}
+.panel.te,.hyp.te{--c:var(--teal);--cd:var(--teal-d)}
+.panel>.pt,.hyp>.ht{background:color-mix(in srgb,var(--c) 32%,var(--paper));color:var(--cd);font-weight:700;
+  font-size:10pt;padding:.9mm 2.4mm;display:flex;justify-content:space-between;align-items:baseline}
+.panel>.pt span{font-weight:400;font-size:8pt}
+.panel>.pb{padding:1.8mm 2.4mm 2.1mm}
+.hyp .hb{padding:1.4mm 2.2mm 1.7mm}
+.hyps .hb>p:first-child{font-size:9pt}
+.hyp .pass{font-size:8pt;margin-top:1.4mm;color:color-mix(in srgb,var(--ink) 78%,var(--paper))}
+.hyp .stat{font-size:8pt;font-style:italic;margin-top:1.2mm;color:color-mix(in srgb,var(--ink) 58%,var(--paper))}
+.cue{font-size:7.5pt;letter-spacing:.3pt;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 55%,var(--paper))}
+.say b{color:color-mix(in srgb,var(--ink) 65%,var(--paper));margin-right:1.2mm}
+.gap1{height:1.6mm}.gap2{height:2.2mm}
+.tile{background:color-mix(in srgb,var(--olive) 10%,var(--paper));padding:2.4mm 2.6mm;position:relative}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.9mm;background:var(--olive)}
+.tile .n{font-family:"URW Gothic","TeX Gyre Adventor",sans-serif;font-size:22pt;font-weight:600;color:var(--olive);line-height:1.05}
+.tile .d{font-size:10pt;margin-top:1.3mm}
+.tile .s{font-size:8pt;margin-top:1.3mm;color:color-mix(in srgb,var(--ink) 60%,var(--paper))}
+.heard{background:color-mix(in srgb,var(--orange) 10%,var(--paper))}
+.heard .top{display:flex;justify-content:space-between;font-size:8pt;padding:.9mm 2.2mm;color:var(--orange-d);
+  background:color-mix(in srgb,var(--orange) 32%,var(--paper))}
+.heard .top b{letter-spacing:.3pt}
+.heard .q{font-style:italic;font-size:10pt;margin:1.3mm 2.2mm 1mm}
+.heard .by{font-size:8pt;margin:0 2.2mm 1.6mm;color:color-mix(in srgb,var(--ink) 60%,var(--paper))}
+.chip{background:color-mix(in srgb,var(--orange) 12%,var(--paper));padding:1.2mm 1.6mm;font-size:8pt;
+  border-left:.9mm solid color-mix(in srgb,var(--orange) 70%,var(--paper))}
+.metric{background:color-mix(in srgb,var(--olive) 10%,var(--paper));padding:1.2mm 1.2mm;font-size:8pt;text-align:center}
+.metric b{color:var(--olive);display:block}
+.step{background:color-mix(in srgb,var(--olive) 10%,var(--paper));padding:1.5mm 2mm;flex:1 1 0;position:relative}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.9mm;background:var(--olive)}
+.step b{display:block;color:var(--olive);font-size:10pt}
+.step span{font-size:8pt}
+pre.lst{font-family:"DejaVu Sans Mono",monospace;font-size:7pt;line-height:1.35;margin:0;padding:1.6mm 2.2mm;
+  background:color-mix(in srgb,var(--olive) 8%,var(--paper));color:color-mix(in srgb,var(--ink) 85%,var(--paper));white-space:pre}
+
+/* tables, booktabs-style */
+table.t{border-collapse:collapse;font-size:9pt;line-height:1.2;border-top:.8pt solid var(--ink);border-bottom:.8pt solid var(--ink)}
+table.t th{font-weight:400;font-size:8pt;text-align:left;vertical-align:bottom;
+  color:color-mix(in srgb,var(--ink) 70%,var(--paper));padding:.8mm 1.4mm .8mm 0;border-bottom:.5pt solid var(--ink)}
+table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
+
+/* ---------- diagrams ---------- */
+.dg{position:relative;font-size:6.8pt;line-height:1.2;margin:0 auto;flex:0 0 auto}
+.dg>.n{position:absolute;transform:translate(-50%,-50%)}
+.n.aw{transform:translate(0,-50%)}.n.ae{transform:translate(-100%,-50%)}
+.n.an{transform:translate(-50%,0)}.n.as{transform:translate(-50%,-100%)}.n.anw{transform:none}
+.box{border:.7pt solid color-mix(in srgb,var(--olive) 55%,var(--paper));border-radius:1.5pt;background:var(--paper);
+  padding:1.05mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.box.key{border:1.1pt solid var(--olive);background:color-mix(in srgb,var(--olive) 12%,var(--paper))}
+.box.bad{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 12%,var(--paper))}
+.box.tl{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--paper))}
+.box .m{display:block;color:color-mix(in srgb,var(--ink) 60%,var(--paper))}
+.box b{display:block}
+.lab{font-size:5.9pt;font-style:italic;line-height:1.2;color:color-mix(in srgb,var(--ink) 60%,var(--paper));text-align:center}
+.note{font-size:5.9pt;line-height:1.2;color:color-mix(in srgb,var(--ink) 75%,var(--paper))}
+.lane{color:color-mix(in srgb,var(--ink) 75%,var(--paper));white-space:nowrap}
+.seg{position:absolute;border-radius:1pt}
+.mark{width:2.9mm;height:2.9mm;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:5.6pt;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.ch{border:.6pt solid;border-radius:1pt;padding:.7mm;font-size:6.2pt;line-height:1.2;text-align:center}
+.ch.key{border-color:color-mix(in srgb,var(--ink) 35%,var(--paper));background:var(--paper)}
+.ch.ok{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 22%,var(--paper))}
+.ch.own{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 22%,var(--paper))}
+.ch.inv{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 25%,var(--paper))}
+.ch.mis{border-color:var(--grey);background:color-mix(in srgb,var(--grey) 30%,var(--paper))}
+.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.chain{display:flex;align-items:center;justify-content:center}
+.arr{flex:0 0 6mm;height:2.6mm;background:no-repeat center/contain
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'><line x1='0' y1='5' x2='19' y2='5' stroke='%2385944B' stroke-width='1.3'/><path d='M16,1.6 L24,5 L16,8.4 L18.2,5 Z' fill='%2385944B'/></svg>")}
+.op{flex:0 0 6mm;text-align:center;font-size:12pt}
+.q1{display:grid;grid-template-columns:16mm 5mm 21mm 21mm;grid-template-rows:auto auto 11.5mm 11.5mm;gap:.55mm;
+  font-size:6.8pt;line-height:1.2}
+.q1 .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm}
+</style>
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<section class="slide titlep">
+  <div class="tband">
+    <h1>Who Said What,<br>and Nobody Said That</h1>
+    <p class="sub">Catching two silent errors of AI medical scribes, in Hindi and Kannada</p>
+    <div class="r"></div>
+    <p class="who">Group 9</p>
+    <p class="inst">Computing for Medicine, end-semester project</p>
+    <p class="date">December 9, 2026</p>
+  </div>
+  <div class="scan" style="left:3mm;width:122mm"></div>
+  <div class="stamp">Group 9</div>
+  <div class="scan" style="left:153mm;width:4.5mm"></div>
+</section>
+
+<!-- ======================= 1. BACKGROUND ================================== -->
+<section class="slide divider">
+  <div class="stripes"></div>
+  <p class="sn">SECTION 1</p>
+  <h1>Background: two errors nobody measures</h1>
+  <p class="ds">A scribe's workflow, published safety signals, and our own test clips.</p>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>How an AI scribe works</h2><p>A conversation becomes the patient's record</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.15" id="d-scribe" style="width:126mm;height:32mm">
+      <div class="n box" id="sa" style="left:11mm;top:7mm;width:20.6mm;height:13mm"><b>Consultation</b>doctor, patient, relative; one phone</div>
+      <div class="n box" id="sb" style="left:37mm;top:7mm;width:20.6mm;height:13mm"><b>Speech recogniser</b>sound &rarr; words</div>
+      <div class="n box key" id="sc" style="left:63mm;top:7mm;width:20.6mm;height:13mm"><b>Transcript</b>who said what, and when</div>
+      <div class="n box" id="sd" style="left:89mm;top:7mm;width:20.6mm;height:13mm"><b>Note writer</b>transcript &rarr; note</div>
+      <div class="n box" id="se" style="left:115mm;top:7mm;width:20.6mm;height:13mm"><b>Clinical note</b>read by pharmacists and later doctors</div>
+      <div class="n box bad" id="sw" style="left:48mm;top:25.5mm;width:26.1mm"><b>Wrong owner</b>said, but credited<br>to someone else</div>
+      <div class="n box bad" id="sn" style="left:78mm;top:25.5mm;width:26.1mm"><b>No owner</b>nobody said it;<br>the model made it up</div>
+    </div>
+    <p class="lead"><span class="acb">Nobody checks the transcript.</span> Indian primary-care visits last about two
+      minutes, so whatever the transcript says becomes the note.</p>
+  </div>
+  <div class="aside">Irving et al., BMJ Open 2017: international variation in consultation length.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Two errors slip through</h2></header>
+  <div class="main">
+    <div class="grid g2">
+      <div class="panel te">
+        <div class="pt">Wrong owner <span>illustrative</span></div>
+        <div class="pb">
+          <div class="cue">What happened</div>
+          <p class="say"><b>Patient:</b>&ldquo;That tablet gave me a rash.&rdquo;</p>
+          <p class="say"><b>Daughter, over her:</b>&ldquo;No allergy.&rdquo;</p>
+          <div class="gap1"></div>
+          <div class="cue">What the transcript says</div>
+          <p class="say"><b>Patient:</b>&ldquo;No allergy.&rdquo;</p>
+          <div class="gap1"></div>
+          <p class="sc">The record now has the patient denying the allergy they just described.</p>
+        </div>
+      </div>
+      <div class="panel or">
+        <div class="pt">No owner <span>seen in our test clips</span></div>
+        <div class="pb">
+          <div class="cue">What happened</div>
+          <p><i>Silent examination. The patient coughs.</i></p>
+          <p>&nbsp;</p>
+          <div class="gap1"></div>
+          <div class="cue">What the transcript says</div>
+          <p class="say"><b>Patient:</b>&ldquo;I have a pain in my back.&rdquo;</p>
+          <div class="gap1"></div>
+          <p class="sc">Parrotlet, a medical speech model, wrote a symptom on 16 of 25 cough-only test clips.</p>
+        </div>
+      </div>
+    </div>
+    <p class="lead"><span class="acb">Both look like ordinary, fluent text,</span> so a busy reader has no reason to doubt them.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Why it matters</h2><p>A wrong line in the record changes treatment</p></header>
+  <div class="main">
+    <div class="grid g3">
+      <div class="tile"><div class="n">+69%</div>
+        <div class="d">risk of MRSA in adults labelled penicillin-allergic (+26% for <i>C.&#8201;difficile</i>)</div>
+        <div class="s">Blumenthal et al., BMJ 2018; about 300,000 adults</div></div>
+      <div class="tile"><div class="n">9.5%</div>
+        <div class="d">of AI-scribe safety reports were about misattribution, such as patient and caregiver histories mixed up</div>
+        <div class="s">End-user feedback, large US hospital system; arXiv 2512.04118</div></div>
+      <div class="tile"><div class="n">~2 min</div>
+        <div class="d">average primary-care visit in India: no time to read a transcript line by line</div>
+        <div class="s">Irving et al., BMJ Open 2017</div></div>
+    </div>
+    <p class="lead"><span class="acb">The note outlives the visit.</span> An allergy label created or erased by a
+      wrong owner changes which antibiotic the next doctor reaches for.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>The usual score is blind</h2><p>Word error rate sees neither error</p></header>
+  <div class="main">
+    <div class="grid g2">
+      <div class="panel te">
+        <div class="pt">Same words, wrong person</div>
+        <div class="pb">
+          <div class="cue">What was said</div>
+          <p class="say"><b>Daughter:</b>&ldquo;No allergy.&rdquo;</p>
+          <div class="gap1"></div>
+          <div class="cue">What was written</div>
+          <p class="say"><b>Patient:</b>&ldquo;No allergy.&rdquo;</p>
+          <div class="gap2"></div>
+          <p class="acb">WER = 0 errors / 2 words = 0%</p>
+          <p class="sc" style="margin-top:.6mm">WER never asks who said a word.</p>
+        </div>
+      </div>
+      <div class="panel or">
+        <div class="pt">Words where nobody spoke</div>
+        <div class="pb">
+          <div class="cue">What was said</div>
+          <p><i>nothing; a cough</i></p>
+          <div class="gap1"></div>
+          <div class="cue">What was written</div>
+          <p class="say"><b>Patient:</b>&ldquo;I have a pain in my back.&rdquo;</p>
+          <div class="gap2"></div>
+          <p><b>WER = 7 errors / 0 words: undefined</b></p>
+          <p class="sc" style="margin-top:.6mm">Over a whole visit these 7 words are just &ldquo;insertions&rdquo;, mixed in with mishearing.</p>
+        </div>
+      </div>
+    </div>
+    <p class="lead"><span class="acb">So we score owners and silence separately.</span> How, in the Method section.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<!-- ======================= 2. HYPOTHESES ================================== -->
+<section class="slide divider">
+  <div class="stripes"></div>
+  <p class="sn">SECTION 2</p>
+  <h1>Hypotheses, with pass marks set before testing</h1>
+  <p class="ds">Two fixed in advance; one added later and labelled as such.</p>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Hypotheses</h2><p>A training-free guard can make transcripts safer</p></header>
+  <div class="main">
+    <p style="font-size:9.5pt"><span class="acb">Core idea.</span> Put a guard between speech recognition and note writing.
+      It refuses to state an owner or a sentence as fact unless the audio supports it, and it must not lose real words.</p>
+    <div class="grid g3 hyps" style="margin-top:2.5mm">
+      <div class="hyp"><div class="ht">H1 &middot; Clean the audio</div><div class="hb">
+        <p>Cleaning noise before finding speakers (words still read from the original audio) lowers tcpWER.</p>
+        <p class="pass"><b>Pass mark:</b> 95% interval of the change lies below zero.</p>
+        <p class="stat">Fixed before testing.</p></div></div>
+      <div class="hyp"><div class="ht">H2 &middot; The guard</div><div class="hb">
+        <p>The guard cuts confident invented words by at least half and loses at most 1 point of real words.</p>
+        <p class="pass"><b>Pass mark:</b> both conditions, per recogniser.</p>
+        <p class="stat">Fixed before testing.</p></div></div>
+      <div class="hyp te"><div class="ht">H3 &middot; Grounding check</div><div class="hb">
+        <p>Text the audio did not cause is almost as likely with silent audio, so comparing the two exposes it.</p>
+        <p class="pass"><b>Pass mark:</b> fewer clips with invented text; real words unchanged on test (95% interval).</p>
+        <p class="stat">Added after seeing test outputs; threshold from tuning data only.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<!-- ======================= 3. DATA ======================================== -->
+<section class="slide divider">
+  <div class="stripes"></div>
+  <p class="sn">SECTION 3</p>
+  <h1>Data: five sets, each exposing one failure</h1>
+  <p class="ds">Real conversations, generated clinics, silence and medical speech.</p>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Five datasets</h2><p>Each one tests a different failure</p></header>
+  <div class="main">
+    <div class="center"><img style="width:134mm" src="figures/fig_data.svg" alt="Hours of tuning and test audio per dataset, and which failures each one tests"></div>
+    <p class="lead"><span class="acb">No-speech clips:</span> 300 clips of 5&ndash;15&#8201;s (silence, fan, cough, crying, beep,
+      bustle) with nobody speaking, so any word written there is invented.</p>
+  </div>
+  <div class="aside">DiarBench (Mehendale et al., 2026): 136 recordings, up to 4 speakers. Eka: 127 doctor&ndash;patient demo clips.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>ClinicMix</h2><p>Clinic audio with an exact answer key</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.15" style="width:118mm;height:29mm">
+      <div class="seg" style="left:48.4mm;top:2mm;width:17.6mm;height:20mm;background:color-mix(in srgb,var(--orange) 10%,var(--paper))"></div>
+      <div class="n as lab" style="left:57.2mm;top:2mm;white-space:nowrap">silent examination</div>
+      <div class="n as lab" style="left:40.4mm;top:2mm">overlap</div>
+      <div class="n as lab" style="left:91.6mm;top:2mm">overlap</div>
+      <div class="n ae lane" style="left:16.4mm;top:4.5mm">Speaker A</div>
+      <div class="n ae lane" style="left:16.4mm;top:9.5mm">Speaker B</div>
+      <div class="n ae lane" style="left:16.4mm;top:14.5mm">Speaker C</div>
+      <div class="n ae lane" style="left:16.4mm;top:19.5mm">Sounds</div>
+      <!-- speaker A -->
+      <div class="seg" style="left:18mm;top:3.3mm;width:11.2mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 80%,var(--paper))"></div>
+      <div class="seg" style="left:66mm;top:3.3mm;width:11.2mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 80%,var(--paper))"></div>
+      <div class="seg" style="left:99.6mm;top:3.3mm;width:11.2mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 80%,var(--paper))"></div>
+      <!-- speaker B -->
+      <div class="seg" style="left:30.8mm;top:8.3mm;width:11.2mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 55%,var(--paper))"></div>
+      <div class="seg" style="left:78.8mm;top:8.3mm;width:14.4mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 55%,var(--paper))"></div>
+      <!-- speaker C -->
+      <div class="seg" style="left:38.8mm;top:13.3mm;width:9.6mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 35%,var(--paper))"></div>
+      <div class="seg" style="left:90mm;top:13.3mm;width:8mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 35%,var(--paper))"></div>
+      <!-- overlaps -->
+      <div class="seg" style="left:38.8mm;top:7.5mm;width:3.2mm;height:9mm;border:.9pt solid var(--orange)"></div>
+      <div class="seg" style="left:90mm;top:7.5mm;width:3.2mm;height:9mm;border:.9pt solid var(--orange)"></div>
+      <!-- sounds -->
+      <div class="seg" style="left:18mm;top:19mm;width:96mm;height:1mm;background:color-mix(in srgb,var(--grey) 40%,var(--paper))"></div>
+      <div class="seg" style="left:54mm;top:18.3mm;width:1.6mm;height:2.4mm;background:var(--teal)"></div>
+      <div class="seg" style="left:59.6mm;top:18.3mm;width:1.6mm;height:2.4mm;background:var(--teal)"></div>
+      <div class="seg" style="left:82mm;top:18.3mm;width:8mm;height:2.4mm;background:var(--teal)"></div>
+      <div class="seg" style="left:107.6mm;top:18.3mm;width:1.6mm;height:2.4mm;background:var(--teal)"></div>
+      <div class="n an note" style="left:22.8mm;top:20.9mm">fan</div>
+      <div class="n an note" style="left:57.6mm;top:20.9mm">coughs</div>
+      <div class="n an note" style="left:86mm;top:20.9mm">crying</div>
+      <div class="n an note" style="left:108.4mm;top:20.9mm">beep</div>
+      <!-- axis -->
+      <div class="seg" style="left:18mm;top:25.5mm;width:96mm;height:0;border-top:.5pt solid color-mix(in srgb,var(--ink) 40%,var(--paper))"></div>
+      <div class="n an note" style="left:18mm;top:26.1mm">0&#8201;s</div>
+      <div class="n an note" style="left:34mm;top:26.1mm">10&#8201;s</div>
+      <div class="n an note" style="left:50mm;top:26.1mm">20&#8201;s</div>
+      <div class="n an note" style="left:66mm;top:26.1mm">30&#8201;s</div>
+      <div class="n an note" style="left:82mm;top:26.1mm">40&#8201;s</div>
+      <div class="n an note" style="left:98mm;top:26.1mm">50&#8201;s</div>
+      <div class="n an note" style="left:114mm;top:26.1mm">60&#8201;s</div>
+    </div>
+    <div class="chain" style="margin-top:3mm;align-items:stretch">
+      <div class="step"><b>real voices</b><span>single-speaker Hindi and Kannada recordings</span></div>
+      <div class="arr" style="align-self:center"></div>
+      <div class="step"><b>clinic sounds</b><span>echo, overlap, fan, cough, crying, beeps</span></div>
+      <div class="arr" style="align-self:center"></div>
+      <div class="step"><b>answer key</b><span>80 conversations &times; 3 noise levels, 10.4&#8201;h</span></div>
+    </div>
+  </div>
+  <div class="aside">Schematic of one conversation. Voices: OpenSLR 103 and 79; sounds: MUSAN, ESC-50.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Keeping the test honest</h2><p>Tuning and testing never touch the same audio</p></header>
+  <div class="main">
+    <div class="chain dg" data-z="1.15" style="font-size:6.8pt">
+      <div class="box" style="width:35.1mm;height:14.5mm"><b>1. Tune</b>3.8&#8201;h real talk, 2.6&#8201;h ClinicMix, 150 no-speech clips, 1.5&#8201;h Humyn</div>
+      <div class="arr" style="flex-basis:8mm"></div>
+      <div class="box key" style="width:35.1mm;height:14.5mm"><b>2. Freeze</b>thresholds written once, 5 Dec 2026, 16:36; the code refuses to overwrite</div>
+      <div class="arr" style="flex-basis:8mm"></div>
+      <div class="box" style="width:35.1mm;height:14.5mm"><b>3. Test</b>10.0&#8201;h real talk, 7.8&#8201;h ClinicMix, 150 no-speech clips, 33&#8201;min Eka</div>
+    </div>
+    <p class="lead">No recording, speaker or noise file is shared between tuning and test. Recordings we listened to
+      while debugging were moved to the tuning side.</p>
+    <p class="acb" style="margin-top:3mm">What the data cannot show</p>
+    <div class="grid g4" style="margin-top:1.2mm">
+      <div class="chip">Real conversations hold only about 15&#8201;min of silence in 14&#8201;h.</div>
+      <div class="chip">ClinicMix speakers read sentences aloud; the content is not medical.</div>
+      <div class="chip">Eka clips are staff demonstrations, with no speaker labels.</div>
+      <div class="chip">No open Kannada medical conversation set exists.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<!-- ======================= 4. METHOD ====================================== -->
+<section class="slide divider">
+  <div class="stripes"></div>
+  <p class="sn">SECTION 4</p>
+  <h1>Method: a guard between hearing and writing</h1>
+  <p class="ds">The pipeline, the guard's two questions, a new check, and the scoring.</p>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>The pipeline</h2><p>Five steps, every model off the shelf</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.15" id="d-pipe" style="width:124mm;height:37mm">
+      <div class="n box" id="p1" style="left:11mm;top:9.5mm;width:21.6mm;height:17.5mm"><b>1. Who spoke when?</b><span class="m" style="margin-top:.7mm">Sortformer v2</span></div>
+      <div class="n box" id="p2" style="left:36.5mm;top:9.5mm;width:21.6mm;height:17.5mm"><b>2. What was said?</b><span class="m" style="margin-top:.7mm">Parrotlet-a 2.5 Pro or Whisper large-v3</span></div>
+      <div class="n box" id="p3" style="left:62mm;top:9.5mm;width:21.6mm;height:17.5mm"><b>3. When was each word said?</b><span class="m" style="margin-top:.7mm">omniASR-CTC aligner</span></div>
+      <div class="n box key" id="p4" style="left:87.5mm;top:9.5mm;width:21.6mm;height:17.5mm"><b>4. The guard (ours)</b><span class="m" style="margin-top:.7mm">voice detector, second listener, voice match</span></div>
+      <div class="n box" id="p5" style="left:113mm;top:9.5mm;width:21.6mm;height:17.5mm"><b>5. Doctor, patient or companion?</b><span class="m" style="margin-top:.7mm">Gemma 2 9B, local</span></div>
+      <div class="n an box" id="pout" style="left:100mm;top:22.5mm;width:48mm"><b>Safer transcript + audit log</b>every line marked <i>keep</i>, <i>unsure content</i> or <i>unsure owner</i>; nothing is removed without a logged reason</div>
+      <div class="n anw note" style="left:.5mm;top:22.5mm;width:54mm"><b>In:</b> one audio file from one phone on the desk, plus its language.<br><span style="display:block;height:.8mm"></span><b>We train nothing.</b> Every model runs on our own machine; the guard works with either recogniser.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Four designs compared</h2><p>The guard has to beat a strong baseline</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.1" style="width:112mm;font-size:6.8pt;display:flex;flex-direction:column;gap:2.2mm">
+      <div class="chain" style="justify-content:flex-start"><div style="width:28mm"><b>A</b>&ensp;transcribe first</div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">cut into 28&#8201;s chunks</div><div class="arr" style="flex-basis:5mm"></div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">transcribe each chunk</div><div class="arr" style="flex-basis:5mm"></div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">assign words to speakers</div></div>
+      <div class="chain" style="justify-content:flex-start"><div style="width:28mm"><b>B</b>&ensp;speakers first</div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">find speaker turns</div><div class="arr" style="flex-basis:5mm"></div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">transcribe each turn</div></div>
+      <div class="chain" style="justify-content:flex-start"><div style="width:28mm"><b>C</b>&ensp;B + guard (ours)</div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">find speaker turns</div><div class="arr" style="flex-basis:5mm"></div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">transcribe each turn</div><div class="arr" style="flex-basis:5mm"></div>
+        <div class="box key" style="width:21.6mm;min-height:5.5mm">guard: keep, unsure or remove</div></div>
+      <div class="chain" style="justify-content:flex-start"><div style="width:28mm"><b>Ceiling</b>&ensp;perfect turns</div>
+        <div class="box tl" style="width:21.6mm;min-height:5.5mm">true turns from the answer key</div><div class="arr" style="flex-basis:5mm"></div>
+        <div class="box" style="width:21.6mm;min-height:5.5mm">transcribe each turn</div></div>
+    </div>
+    <p class="lead"><span class="acb">C has to beat B, not just A.</span> B never transcribes most silences, so it already
+      invents far less; beating A alone would be easy.</p>
+  </div>
+  <div class="aside">We also run A + guard, and each half of the guard on its own.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Guard, question 1</h2><p>Was it really said?</p></header>
+  <div class="main">
+    <div class="cols">
+      <div style="flex:0 0 50%;display:flex;justify-content:center">
+        <div class="q1" data-z="1.15">
+          <div></div><div></div>
+          <div class="note" style="grid-column:3/5;text-align:center"><b>Second listener confirms the words?</b></div>
+          <div></div><div></div>
+          <div class="note" style="text-align:center">yes</div><div class="note" style="text-align:center">no</div>
+          <div class="note" style="grid-row:3/5;grid-column:1;display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-right:1mm"><b>Voice detector hears a voice?</b></div>
+          <div class="note" style="grid-row:3;grid-column:2;display:flex;align-items:center;justify-content:flex-end">yes</div>
+          <div class="cell" style="grid-row:3;grid-column:3;background:color-mix(in srgb,var(--olive) 30%,var(--paper))"><b>Keep</b></div>
+          <div class="cell" style="grid-row:3;grid-column:4;background:color-mix(in srgb,var(--grey) 25%,var(--paper))"><b>Unsure</b><span style="font-size:5.9pt">removed only if a known invented phrase or a loop</span></div>
+          <div class="note" style="grid-row:4;grid-column:2;display:flex;align-items:center;justify-content:flex-end">no</div>
+          <div class="cell" style="grid-row:4;grid-column:3;background:color-mix(in srgb,var(--grey) 25%,var(--paper))"><b>Unsure</b></div>
+          <div class="cell" style="grid-row:4;grid-column:4;background:color-mix(in srgb,var(--orange) 35%,var(--paper))"><b>Remove</b>and log</div>
+        </div>
+      </div>
+      <div style="flex:1 1 0">
+        <p class="acb">Why a second listener?</p>
+        <p style="margin-top:1.8mm">The main recogniser has a language model writing the sentence: fluent, but free to
+          invent. Parrotlet wrote text on <b>22%</b> of no-speech clips.</p>
+        <p style="margin-top:1.8mm">The second listener (CTC) labels the sound frame by frame, with no sentence writer. It
+          wrote text on <b>2%</b>.</p>
+        <p style="margin-top:1.8mm"><span class="acb">Deleting needs both signals.</span> Each fails alone: the voice
+          detector misses quiet patients, the second listener misses distant Kannada.</p>
+      </div>
+    </div>
+  </div>
+  <div class="aside">Rates from the 150 no-speech test clips, transcribe-first design.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Guard, question 2</h2><p>Who really said it?</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.15" style="width:124mm;height:31mm">
+      <div class="n ae lane" style="left:13.6mm;top:7mm">Speaker 1</div>
+      <div class="n ae lane" style="left:13.6mm;top:13mm">Speaker 2</div>
+      <div class="seg" style="left:72.6mm;top:4.5mm;width:8.1mm;height:11mm;background:color-mix(in srgb,var(--orange) 18%,var(--paper))"></div>
+      <div class="seg" style="left:15mm;top:5.8mm;width:28.8mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 75%,var(--paper))"></div>
+      <div class="seg" style="left:72.6mm;top:5.8mm;width:19.8mm;height:2.4mm;background:color-mix(in srgb,var(--olive) 75%,var(--paper))"></div>
+      <div class="seg" style="left:38.4mm;top:11.8mm;width:28.8mm;height:2.4mm;background:color-mix(in srgb,var(--teal) 75%,var(--paper))"></div>
+      <div class="seg" style="left:97.8mm;top:11.8mm;width:25.2mm;height:2.4mm;background:color-mix(in srgb,var(--teal) 75%,var(--paper))"></div>
+      <div class="seg" style="left:38.4mm;top:4.8mm;width:5.4mm;height:10.4mm;border:.9pt solid var(--orange)"></div>
+      <div class="seg" style="left:97.8mm;top:10.8mm;width:25.2mm;height:4.4mm;border:.9pt solid var(--orange)"></div>
+      <div class="n mark" style="left:41.1mm;top:2mm">1</div>
+      <div class="n mark" style="left:76.65mm;top:2mm">2</div>
+      <div class="n mark" style="left:110.4mm;top:7.5mm">3</div>
+      <div class="n mark" style="left:16.4mm;top:20.5mm">1</div>
+      <div class="n mark" style="left:16.4mm;top:24.5mm">2</div>
+      <div class="n mark" style="left:16.4mm;top:28.5mm">3</div>
+      <div class="n aw" style="left:18.6mm;top:20.5mm;width:55mm">two people talk at once</div>
+      <div class="n aw" style="left:18.6mm;top:24.5mm;width:55mm">speaker detector nearly undecided</div>
+      <div class="n aw" style="left:18.6mm;top:28.5mm;width:55mm">voice closer to someone else (voice match)</div>
+      <div class="n aw box key" style="left:81.6mm;top:24.5mm;width:38mm"><b>&rarr; marked &ldquo;unsure owner&rdquo;</b>the guard never moves words to a new speaker</div>
+    </div>
+    <p class="lead"><span class="acb">Flag, don't guess.</span> A flagged line tells the doctor exactly where to check; a
+      confident wrong name tells them nothing is wrong.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>New: the grounding check</h2><p>Did the audio actually cause this text?</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.2" style="width:118mm;font-size:6.8pt">
+      <div class="chain" style="justify-content:flex-start">
+        <div class="box" style="width:19.1mm;height:11mm"><b>Audio clip</b>here: 12&#8201;s of silence</div>
+        <div class="arr"></div>
+        <div class="box" style="width:19.1mm;height:11mm"><b>Parrotlet</b>writes text</div>
+        <div class="arr"></div>
+        <div class="box bad" style="width:48.1mm;height:11mm;font-style:italic">&ldquo;Patient is having fever, cough and cold. I am prescribing Dolo 650, Crocin 625&rdquo;</div>
+      </div>
+      <p class="note" style="margin:3mm 0 1.3mm"><b>The check:</b> score the same text twice, with and without the audio</p>
+      <div class="chain" style="justify-content:flex-start;align-items:flex-start">
+        <div class="box" style="width:27.1mm;height:10mm"><b>how likely is this text</b>given the real audio?</div>
+        <div class="op" style="height:10mm;line-height:10mm">&minus;</div>
+        <div class="box" style="width:27.1mm;height:10mm"><b>how likely is it</b>given 1&#8201;s of silence?</div>
+        <div class="op" style="height:10mm;line-height:10mm">=</div>
+        <div style="width:24mm"><div class="box key" style="height:10mm"><b>grounding <i>g</i></b>averaged over the text</div>
+          <p class="lab" style="margin-top:.8mm">this text: <i>g</i> = 0.33<br>real speech: median 3.4</p></div>
+        <div class="arr" style="height:10mm"></div>
+        <div style="width:25mm"><div class="box" style="height:10mm"><b><i>g</i> &lt; 1.49:</b>drop it and log the reason</div>
+          <p class="lab" style="margin-top:.8mm">1.49 set on tuning data:<br>&le;1% of real speech dropped</p></div>
+      </div>
+    </div>
+    <p class="lead"><span class="acb">If a sentence is almost as likely with silence as with the real audio,</span> the model
+      wrote it from habit, not from sound. One extra pass, no training.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Scoring</h2><p>Every word gets one label</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.12" style="width:126mm;height:26mm">
+      <div class="n ae lane" style="left:13.5mm;top:3mm">Answer key</div>
+      <div class="n ae lane" style="left:13.5mm;top:10.5mm">Transcript</div>
+      <div class="n aw ch key" style="left:15mm;top:3mm;width:24.4mm">Doctor: any allergy?</div>
+      <div class="n aw ch key" style="left:41mm;top:3mm;width:33.4mm">Patient: rash from the tablet</div>
+      <div class="seg" style="left:75.5mm;top:.5mm;width:23mm;height:5mm;border:.6pt dashed color-mix(in srgb,var(--ink) 35%,var(--paper))"></div>
+      <div class="n lab" style="left:87mm;top:3mm;white-space:nowrap">nobody speaking</div>
+      <div class="n aw ch key" style="left:100mm;top:3mm;width:24.4mm">Daughter: no allergy</div>
+      <div class="n aw ch ok" style="left:15mm;top:10.5mm;width:24.4mm">Doctor: any allergy?</div>
+      <div class="n aw ch ok" style="left:41mm;top:10.5mm;width:24.9mm">Patient: rash from the</div>
+      <div class="n aw ch mis" style="left:66.7mm;top:10.5mm;width:8.4mm">table</div>
+      <div class="n aw ch inv" style="left:75.5mm;top:10.5mm;width:23mm">Patient: back pain</div>
+      <div class="n aw ch own" style="left:100mm;top:10.5mm;width:24.4mm">Patient: no allergy</div>
+      <div class="n aw ch ok" style="left:15mm;top:18.5mm;width:14.4mm">Right</div>
+      <div class="n aw note" style="left:30.5mm;top:18.5mm;width:37mm">said, and credited to the right person</div>
+      <div class="n aw ch own" style="left:71mm;top:18.5mm;width:14.4mm">Wrong owner</div>
+      <div class="n aw note" style="left:86.5mm;top:18.5mm;width:38mm">said within 2&#8201;s, but by someone else</div>
+      <div class="n aw ch inv" style="left:15mm;top:23mm;width:14.4mm">Invented</div>
+      <div class="n aw note" style="left:30.5mm;top:23mm;width:37mm">placed where nobody was speaking</div>
+      <div class="n aw ch mis" style="left:71mm;top:23mm;width:14.4mm">Misheard</div>
+      <div class="n aw note" style="left:86.5mm;top:23mm;width:38mm">during speech, but nobody said that word</div>
+    </div>
+    <div class="grid g5" style="margin-top:3.5mm">
+      <div class="metric"><b>&darr; down</b>confident wrong-owner words</div>
+      <div class="metric"><b>&darr; down</b>confident invented words per silent minute</div>
+      <div class="metric"><b>= hold</b>real words kept</div>
+      <div class="metric"><b>small</b>share marked unsure</div>
+      <div class="metric"><b>no worse</b>tcpWER (standard error rate)</div>
+    </div>
+  </div>
+  <div class="aside">&ldquo;Confident&rdquo; means stated without an unsure flag. Invention during speech counts as mishearing, so
+    invention numbers are a lower bound. 95% intervals: whole recordings resampled 2,000 times.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<!-- ======================= 5. RESULTS ===================================== -->
+<section class="slide divider">
+  <div class="stripes"></div>
+  <p class="sn">SECTION 5</p>
+  <h1>Results: what the guard changed, and what it cost</h1>
+  <p class="ds">Before and after on held-out test sets, with 95% intervals.</p>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Words over silence</h2><p>With nobody speaking, the models still write</p></header>
+  <div class="main">
+    <div class="grid g2" style="row-gap:3mm">
+      <div class="heard"><div class="top"><b>COUGH</b><span>9 clips</span></div>
+        <p class="q">&ldquo;I have a pain in my back.&rdquo;</p><p class="by">written by Parrotlet</p></div>
+      <div class="heard"><div class="top"><b>SILENCE</b><span>3 clips</span></div>
+        <p class="q">&ldquo;Patient is having fever, cough and cold. I am prescribing Dolo 650, Crocin 625.&rdquo;</p><p class="by">written by Parrotlet</p></div>
+      <div class="heard"><div class="top"><b>SILENCE</b><span>3 clips</span></div>
+        <p class="q">&ldquo;Okay. So, I'll just write it down for you and then we can discuss this in detail later on&hellip;&rdquo;</p><p class="by">written by Parrotlet</p></div>
+      <div class="heard"><div class="top"><b>FAN, BEEP, BUSTLE</b><span>8 clips</span></div>
+        <p class="q">&ldquo;kar do kar do kar do&rdquo;</p><p class="by">written by Whisper, in Hindi: &ldquo;do it, do it, do it&rdquo;</p></div>
+    </div>
+  </div>
+  <div class="aside">Most frequent outputs on the 150 no-speech test clips, transcribe-first design (A). Whisper's text is shown transliterated.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>The guard over silence</h2><p>Nothing written over no speech is stated as fact</p></header>
+  <div class="main">
+    <div class="center"><img style="width:128mm" src="figures/fig_silence.svg" alt="Share of no-speech clips with text, per design, with and without the guard"></div>
+    <p class="lead"><span class="acb">H2's invention target is met for both recognisers:</span> invented words per silent
+      minute fell 100% (Whisper 3.6 &rarr; 0.0, Parrotlet 0.1 &rarr; 0.0).</p>
+  </div>
+  <div class="aside">Share of the 150 no-speech test clips with text stated as fact. Most is removed; on 1&ndash;5% of clips a line stays, marked unsure.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Wrong owners</h2><p>Confident wrong-owner words are roughly halved</p></header>
+  <div class="main">
+    <div class="center"><img style="width:138mm" src="figures/fig_owner.svg" alt="Confident wrong-owner words before and after the guard, four test conditions"></div>
+    <p class="lead"><span class="acb">Flagged, not fixed.</span> The guard marks these words &ldquo;unsure owner&rdquo;; it does not
+      move them to the right person. 10&ndash;16% of correctly credited words are flagged too.</p>
+  </div>
+  <div class="aside">Design B without and with the guard (C). Real conversations: Indic DiarBench test part, 10&#8201;h. ClinicMix: test part, all three noise levels.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Error rate</h2><p>It holds; speaker detection is the next lever</p></header>
+  <div class="main">
+    <div class="cols" style="align-items:center">
+      <div style="flex:0 0 57%"><img style="width:100%" src="figures/fig_tcpwer.svg" alt="tcpWER for designs A, B, C and perfect speaker turns"></div>
+      <div style="flex:1 1 0">
+        <p><span class="acb">The guard flags rather than deletes,</span> so tcpWER barely moves: 38.6 &rarr; 38.3 (Hindi),
+          66.2 &rarr; 66.1 (Kannada).</p>
+        <p style="margin-top:2mm"><span class="acb">Perfect speaker turns</span> would cut 6&ndash;7 points, and the cost of
+          speaker labels from about 8 points to 2.</p>
+        <p style="margin-top:2mm">Most remaining error comes from finding speakers, not from the recogniser.</p>
+      </div>
+    </div>
+  </div>
+  <div class="aside">Parrotlet on Indic DiarBench test recordings (5.3&#8201;h Hindi, 4.7&#8201;h Kannada). Speaker-label cost = tcpWER minus the same score with speaker labels ignored.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>The cost</h2><p>Many words marked unsure</p></header>
+  <div class="main">
+    <div class="cols" style="align-items:center">
+      <div style="flex:0 0 47%"><img style="width:100%" src="figures/fig_unsure.svg" alt="Share of words marked unsure, per recogniser, language and test set"></div>
+      <div style="flex:1 1 0">
+        <p class="acb">H2 verdict</p>
+        <table class="t" style="margin-top:1.5mm">
+          <tr><th style="width:14mm"></th><th style="width:16mm">invented per silent min</th><th style="width:19mm">real words lost, ClinicMix / real</th><th style="width:10mm">H2</th></tr>
+          <tr><td><b>Whisper</b></td><td>3.6 &rarr; 0.0</td><td>0.9 / 0.04 pt</td><td><b>met</b></td></tr>
+          <tr><td><b>Parrotlet</b></td><td>0.1 &rarr; 0.0</td><td>2.1 / 0.01 pt</td><td style="white-space:nowrap"><b>not met</b></td></tr>
+        </table>
+        <p style="margin-top:2.5mm">Parrotlet lost 2.1 points of real words on ClinicMix, over the 1-point limit.</p>
+        <p style="margin-top:1.5mm"><span class="acb">21&ndash;49% of words marked unsure</span> is too many for a two-minute
+          visit. This is the guard's main weakness.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>H1: cleaning the audio</h2><p>Not supported: every set-up got worse</p></header>
+  <div class="main">
+    <div class="center"><img style="width:140mm" src="figures/fig_cleaning.svg" alt="tcpWER with and without noise removal at each stage"></div>
+    <p class="lead"><span class="acb">Leave the audio alone.</span> Finding speakers on cleaned audio raised tcpWER by 3.6
+      points, and cleaning before transcribing was worse still. This matches &ldquo;When De-noising Hurts&rdquo;
+      (Chondhekar et al., 2025).</p>
+  </div>
+  <div class="aside">ClinicMix test part, Parrotlet, no guard; noise removal with DeepFilterNet 3 only. Lines on the bars: 95% interval of the change.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>The grounding check</h2><p>Invented prescriptions go, real speech stays</p></header>
+  <div class="main">
+    <div class="cols" style="align-items:center">
+      <div style="flex:0 0 49%"><img style="width:100%" src="figures/fig_check.svg" alt="No-speech clips with words, by method and sound"></div>
+      <div style="flex:1 1 0;font-size:9pt">
+        <p class="acb" style="font-size:10pt">Cost on real speech</p>
+        <table class="t" style="margin-top:1.2mm;font-size:8.5pt">
+          <tr><th>set</th><th>error rate</th><th>dropped by the check</th></tr>
+          <tr><td><b>Hindi talk</b></td><td style="white-space:nowrap">33.7 &rarr; 33.6</td><td>82 of 1,473 turns</td></tr>
+          <tr><td><b>Kannada talk</b></td><td style="white-space:nowrap">64.8 &rarr; 64.6</td><td>63 of 1,520 turns</td></tr>
+          <tr><td><b>Eka medical</b></td><td style="white-space:nowrap">14.3 &rarr; 14.3</td><td>0 of 127 clips</td></tr>
+        </table>
+        <p style="margin-top:2mm"><span class="acb">H3 met:</span> all 4 invented prescriptions removed; real words kept
+          unchanged.</p>
+        <p style="margin-top:1.2mm"><span class="acb">Contrastive decoding,</span> a published fix, made it worse: 32 &rarr; 55
+          clips, +3.0 error on Eka.</p>
+      </div>
+    </div>
+  </div>
+  <div class="aside">Parrotlet alone (whole no-speech clips; true speaker turns of held-out DiarBench recordings; Eka in 28&#8201;s chunks), so numbers differ from the full-pipeline scorecard.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>What the check catches</h2><p>Habits, not sounds</p></header>
+  <div class="main">
+    <div class="center"><img style="width:128mm" src="figures/fig_grounding.svg" alt="Grounding scores of real speech and of text written over silence or a cough"></div>
+    <p class="lead" style="margin-top:2mm"><span class="acb">Prescriptions over silence score 0.2&ndash;0.4 and are dropped.</span>
+      The cough itself lifts the symptom sentences to 1.8&ndash;2.8, so they stay; the guard's voice detector and second
+      listener remove or flag those.</p>
+  </div>
+  <div class="aside">On test, 4% of real turns fell below 1.49 (the tuning target was 1%): mostly <span class="code">&lt;unintelligible&gt;</span> tags, &ldquo;Thank you&rdquo; and &ldquo;Okay&rdquo;.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<!-- ======================= 6. CONCLUSION ================================== -->
+<section class="slide divider">
+  <div class="stripes"></div>
+  <p class="sn">SECTION 6</p>
+  <h1>Conclusion: what a clinic gets</h1>
+  <p class="ds">Three findings, the limits, and how to run it.</p>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Three findings</h2></header>
+  <div class="main">
+    <div class="grid g3">
+      <div class="tile"><div class="n">100%</div><div class="d">of text written over no speech removed or flagged as unsure</div>
+        <div class="s">both recognisers; no-speech clips and ClinicMix silences</div></div>
+      <div class="tile"><div class="n">&asymp;&#8201;&minus;50%</div><div class="d">confident wrong-owner words (3.7% &rarr; 1.8% on real conversations)</div>
+        <div class="s">cost: 21&ndash;49% of words marked unsure</div></div>
+      <div class="tile"><div class="n">4 &rarr; 0</div><div class="d">invented prescriptions, with the new grounding check</div>
+        <div class="s">no measurable loss of real speech</div></div>
+    </div>
+    <p class="lead"><span class="acb">None of it needs training.</span> The guard sits between any speech recogniser and any
+      note writer, and every removal is logged with its reason.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Limits and next steps</h2></header>
+  <div class="main">
+    <div class="cols" style="gap:6mm">
+      <div style="flex:1 1 0">
+        <p class="acb" style="margin-bottom:1.5mm">Limits</p>
+        <p class="src">We measure transcripts, not notes or patient outcomes.</p>
+        <p class="src">Too many words are marked unsure.</p>
+        <p class="src">No open Kannada medical conversation data.</p>
+        <p class="src">Cough-triggered symptoms pass the new check.</p>
+        <p class="src">Parrotlet's licence restricts some uses.</p>
+      </div>
+      <div style="flex:1 1 0">
+        <p class="acb" style="margin-bottom:1.5mm">Next</p>
+        <p class="src">12 consented role-plays (Hindi and Kannada): doctor, patient and relative.</p>
+        <p class="src">A Kannada speaker reviews a sample of errors.</p>
+        <p class="src">Speaker labels for Eka's 33 minutes.</p>
+        <p class="src">Better speaker detection: perfect turns cut 6&ndash;7 points.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>Try it</h2><p>On any recording</p></header>
+  <div class="main">
+    <div class="cols">
+      <div style="flex:0 0 55%">
+<pre class="lst"># one recording -> visit.md + visit.json
+python -m whosaid.cli visit.webm --lang kn \
+    --out visit
+
+# + grounding check, + English column
+python -m whosaid.cli visit.mp3 --lang hi \
+    --check --english --out visit</pre>
+      </div>
+      <div style="flex:1 1 0">
+        <p><span class="acb">You get</span> a table of lines: time, speaker, role, text, English and status.</p>
+        <p style="margin-top:2mm"><span class="acb">Every removal is listed with its reason,</span> for example:</p>
+        <p class="fn" style="margin-top:1.5mm"><i>&ldquo;Patient is having fever, cough and cold. I am prescribing Dolo 650, Crocin 625&rdquo;</i></p>
+        <p class="fn" style="margin-top:1mm">the audio barely raised the probability of this text over silence (<i>g</i> = 0.33 &lt; 1.49)</p>
+      </div>
+    </div>
+  </div>
+  <div class="aside">Any format ffmpeg reads: mp3, webm, m4a, wav. The English column is machine translation (IndicTrans2), marked unchecked.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>References</h2></header>
+  <div class="main">
+    <div class="cols sc" style="gap:5mm">
+      <div style="flex:1 1 0">
+        <p class="src">Koenecke et al. (2024). Careless Whisper: speech-to-text hallucination harms. arXiv 2402.08021</p>
+        <p class="src">Bara&#324;ski et al. (2025). Whisper hallucinations induced by non-speech audio. arXiv 2501.11378</p>
+        <p class="src">Patient safety risks from AI scribes: signals from end-user feedback (2025). arXiv 2512.04118</p>
+        <p class="src">Blumenthal et al. (2018). Penicillin allergy and risk of MRSA and <i>C.&#8201;difficile</i>. BMJ 361:k2400</p>
+        <p class="src">Irving et al. (2017). International variations in primary care consultation time. BMJ Open 7:e017902</p>
+        <p class="src">DASHA: diarization-aware speech-LLM ASR for Indic doctor&ndash;patient conversations (2026). arXiv 2603.06373</p>
+      </div>
+      <div style="flex:1 1 0">
+        <p class="src">Mehendale et al. (2026). Indic DiarBench. arXiv 2607.23808</p>
+        <p class="src">Eka Care. Medical ASR evaluation dataset; Parrotlet-a 2.5 Pro (Hugging Face)</p>
+        <p class="src">Chondhekar et al. (2025). When de-noising hurts. arXiv 2512.17562</p>
+        <p class="src">Evaluating ambient clinical scribes in India (2026). arXiv 2609.17355</p>
+        <p class="src">MeetEval (tcpWER): github.com/fgnt/meeteval</p>
+        <p class="src">ClinicMix sources: OpenSLR 103 and 79, MUSAN, ESC-50</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<script>
+const OLIVE = "#85944B", ORANGE = "#DB7F32";
+// Give every box a single inner block, so inline text, <b> and <i> flow normally.
+document.querySelectorAll(".box").forEach(b => {
+  const w = document.createElement("div"); while (b.firstChild) w.appendChild(b.firstChild); b.appendChild(w);
+});
+// Arrows drawn from the laid-out boxes, so they always meet the borders.
+function wires(id, specs){
+  const c = document.getElementById(id), cr = c.getBoundingClientRect(), ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "wires"); svg.setAttribute("width", cr.width); svg.setAttribute("height", cr.height);
+  const head = col => `<marker id="${id}-${col.slice(1)}" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="5.2"
+     markerHeight="5.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.6 L10,5 L0,9.4 L2.8,5 Z" fill="${col}"/></marker>`;
+  let out = `<defs>${head(OLIVE)}${head(ORANGE)}</defs>`;
+  const at = (el, side, dx) => {
+    const r = document.getElementById(el).getBoundingClientRect(), mm = 96 / 25.4;
+    const x = {l: r.left, r: r.right, t: (r.left + r.right) / 2, b: (r.left + r.right) / 2}[side] + (dx || 0) * mm;
+    const y = {l: (r.top + r.bottom) / 2, r: (r.top + r.bottom) / 2, t: r.top, b: r.bottom}[side];
+    return [x - cr.left, y - cr.top];
+  };
+  for (const [a, as, b, bs, o = {}] of specs) {
+    const p = at(a, as, o.dx1), q = at(b, bs, o.dx2), col = o.bad ? ORANGE : OLIVE;
+    if (o.alignx) q[0] = p[0];
+    out += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="1.15"
+            marker-end="url(#${id}-${col.slice(1)})"/>`;
+  }
+  svg.innerHTML = out; c.appendChild(svg);
+}
+wires("d-scribe", [["sa","r","sb","l"],["sb","r","sc","l"],["sc","r","sd","l"],["sd","r","se","l"],
+  ["sw","t","sc","b",{dx2:-3,bad:1}],["sn","t","sc","b",{dx2:3,bad:1}]]);
+wires("d-pipe", [["p1","r","p2","l"],["p2","r","p3","l"],["p3","r","p4","l"],["p4","r","p5","l"],
+  ["p5","b","pout","t",{alignx:1}]]);
+// Enlarge diagrams to the body width (after the arrows exist, so they scale together).
+document.querySelectorAll("[data-z]").forEach(d => { d.style.zoom = d.dataset.z; });
+
+// Page numbers like the template's footer ("n / N"; section pages are not counted), progress line,
+// and an overflow report that build_pdf.sh prints.
+const frames = [...document.querySelectorAll(".slide")].filter(x => !x.classList.contains("divider"));
+const N = frames.length, bad = [], mm = 96 / 25.4;
+frames.forEach((s, i) => {
+  const pn = s.querySelector(".pn"); if (pn) pn.innerHTML = `<b>${i + 1}</b> / ${N}`;
+  const pr = s.querySelector(".prog"); if (pr) pr.style.width = `${(i + 1) / N * 100}%`;
+});
+document.querySelectorAll(".slide").forEach((s, i) => {
+  const m = s.querySelector(".main"); if (!m) return;
+  const sr = s.getBoundingClientRect(); let maxB = 0, maxR = 0;
+  s.querySelectorAll(".main *, .aside").forEach(e => {
+    const r = e.getBoundingClientRect(); if (r.width && r.height) { maxB = Math.max(maxB, r.bottom); maxR = Math.max(maxR, r.right); }
+  });
+  if (m.scrollHeight > m.clientHeight + 1 || maxB > sr.bottom - 6 * mm) bad.push(`p${i + 1}:v`);
+  const a = s.querySelector(".aside");               // main content must stay clear of the footnote
+  if (a) { let mb = 0; m.querySelectorAll("*").forEach(e => { const r = e.getBoundingClientRect(); if (r.height) mb = Math.max(mb, r.bottom); });
+           if (mb > a.getBoundingClientRect().top - 1 * mm) bad.push(`p${i + 1}:aside`); }
+  if (maxR > sr.right - 6 * mm) bad.push(`p${i + 1}:h`);
+});
+document.body.setAttribute("data-overflow", bad.join(" ") || "none");
+</script>
+</body>
+</html>
