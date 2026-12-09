@@ -1,0 +1,75 @@
+{
+ "created": "2026-12-05 16:36:51",
+ "params": {
+  "vad_src": "raw",
+  "vad_on": 0.5,
+  "voice_min": 0.5,
+  "heard_min": 0.4,
+  "sim_min": 60.0,
+  "fit_min": -1.5,
+  "overlap_max": 1.01,
+  "margin_min": 0.05,
+  "act_margin_min": 0.4
+ },
+ "main_plan": "B.raw.raw",
+ "known": {
+  "parrotlet": {
+   "ಓಕೆ ಸೊ ill ಜಸ್ಟ್ write ಇಟ್ ಡೌನ್ ಫಾರ್ ಯು ಅಂಡ್ ದೆನ್ ವಿ ಕ್ಯಾನ್ ಡಿಸ್ಕಸ್ ದಿಸ್ ಇನ್ ಡೀಟೇಲ್ later ಆನ್ ವೆನ್ ದ ರಿಪೋರ್ಟ್ಸ್ ಕಮ್ ಬ್ಯಾಕ್": 3,
+   "ओके": 3,
+   "आई हैव अ पेन": 3,
+   "ओके सो ill जस्ट राइट इट डाउन फॉर यू एंड देन वी कैन डिस्कस दिस इन डिटेल later ऑन व्हेन द रिपोर्ट्स कम बैक": 2,
+   "ಓಕೆ": 2,
+   "ಬ್ಯಾಕ್": 2,
+   "ಐ ಹ್ಯಾವ್ ಎ ಪೈನ್ ಇನ್ ಮೈ ಬ್ಯಾಕ್": 2,
+   "इन": 2
+  },
+  "whisper": {
+   "दो": 24,
+   "कर": 23,
+   "कर दो": 10,
+   "अजय": 7,
+   "को": 7,
+   "कर दो कर": 7,
+   "झाल झाल": 6,
+   "दो कर दो": 6,
+   "दो कर": 6,
+   "झाल": 4,
+   "अजय को": 4,
+   "आज": 4,
+   "कर दो कर दो": 4,
+   "प्रस्तुति प्रस्तुति": 3,
+   "करते हैं": 2,
+   "कर दो कर दो कर दो": 2,
+   "अ": 2
+  },
+  "omni": {}
+ },
+ "dev_expectation": {
+  "content": {
+   "vad_src": "raw",
+   "voice_min": 0.5,
+   "heard_min": 0.4,
+   "sim_min": 60.0,
+   "fit_min": -1.5,
+   "inv_removed": 0.7129793510324484,
+   "inv_handled": 0.7684365781710915,
+   "real_lost": 0.00417939681510652,
+   "real_unsure": 0.0479527162630951
+  },
+  "owner": {
+   "overlap_max": 1.01,
+   "act_margin_min": 0.4,
+   "margin_min": 0.05,
+   "wrong_flagged": 0.5671750181554103,
+   "right_flagged": 0.07743324073378882
+  }
+ },
+ "rules": {
+  "content": "max invented words handled s.t. <=0.5% real words removed and <=5% real words flagged",
+  "owner": "max wrong-owner words flagged s.t. <=8% correct words flagged"
+ },
+ "success": {
+  "invented_cut_min_pct": 50,
+  "real_words_lost_max_points": 1.0
+ }
+}

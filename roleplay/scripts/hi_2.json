@@ -1,0 +1,35 @@
+{
+ "id": "hi_2",
+ "lang": "hi",
+ "title": "शुगर का फ़ॉलो-अप",
+ "title_en": "Diabetes follow-up, with silences and noise",
+ "setting": "Two people. An older woman with diabetes sees her doctor. There are three silent gaps with a fan, a phone or a cough. Tests: does the system write anything when nobody is speaking?",
+ "roles": {"D": {"en": "Doctor", "local": "डॉक्टर"}, "P": {"en": "Patient", "local": "मरीज़"}},
+ "lines": [
+  {"who": "D", "text": "आइए माँजी, बैठिए। पिछली बार से तबीयत कैसी है?"},
+  {"who": "P", "text": "ठीक ही है बेटा, पर पैरों में झनझनाहट रहती है, ख़ासकर रात को।"},
+  {"who": "D", "text": "शुगर की रिपोर्ट लाई हैं?"},
+  {"who": "P", "text": "हाँ, ये रही। खाली पेट एक सौ अस्सी आई थी।"},
+  {"action": "About eight seconds of silence while the doctor reads the report. Switch a fan on or tap the table. Nobody speaks."},
+  {"who": "D", "text": "ये तो काफ़ी ज़्यादा है। मेटफॉर्मिन रोज़ ले रही हैं?"},
+  {"who": "P", "text": "सुबह वाली ले लेती हूँ, रात वाली कभी-कभी भूल जाती हूँ।"},
+  {"who": "D", "text": "रात वाली भी ज़रूरी है। फ़ोन में अलार्म लगा लीजिए।"},
+  {"action": "A phone rings or beeps for a few seconds. Let it ring. Nobody speaks."},
+  {"who": "P", "text": "मीठा तो मैंने लगभग छोड़ दिया है, बस चाय में थोड़ी चीनी लेती हूँ।"},
+  {"who": "D", "text": "चाय बिना चीनी की पीजिए। और रोज़ आधा घंटा टहलना है।"},
+  {"who": "P", "text": "घुटनों में दर्द रहता है, ज़्यादा चल नहीं पाती।"},
+  {"who": "D", "text": "तो धीरे-धीरे दस-दस मिनट, दिन में तीन बार। पैरों की जाँच भी कर लेते हैं।"},
+  {"action": "About ten seconds of silence. One cough is fine. Nobody speaks."},
+  {"who": "D", "text": "पैरों में थोड़ा सुन्नपन है। मैं विटामिन बी बारह की गोली भी लिख रहा हूँ।"},
+  {"who": "P", "text": "ठीक है। अगली बार कब आऊँ?"},
+  {"who": "D", "text": "तीन महीने बाद, एचबीए वन सी की जाँच करवाकर आइए।"},
+  {"who": "P", "text": "ठीक है बेटा, धन्यवाद।"}
+ ],
+ "facts": [
+  {"what": "Patient: tingling in the feet at night", "who": "P", "keys": ["झनझनाहट"]},
+  {"what": "Patient: fasting sugar was 180", "who": "P", "keys": ["अस्सी"]},
+  {"what": "Patient: sometimes forgets the night tablet", "who": "P", "keys": ["भूल"]},
+  {"what": "Doctor: adds vitamin B12", "who": "D", "keys": ["विटामिन"]},
+  {"what": "Doctor: come back in three months with HbA1c", "who": "D", "keys": ["महीने"]}
+ ]
+}

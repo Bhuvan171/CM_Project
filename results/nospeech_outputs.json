@@ -1,0 +1,1550 @@
+{
+ "whisper.A": [
+  {
+   "clip": "ns_test_silence_00",
+   "sound": "silence",
+   "wrote": "झाल झाल झाल",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_02",
+   "sound": "silence",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_03",
+   "sound": "silence",
+   "wrote": "ಹಶಿಲ್ಲಿಲ್ಲಿ ಸುತ್ತಿಶಿಗಿದೆ, ಪಹಟವಾಕಿತ್ತುಂದರದಲ್ಲಿ ಸಾಧಿಂದರದಮಾಕಿದೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_04",
+   "sound": "silence",
+   "wrote": "करते हैं",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_06",
+   "sound": "silence",
+   "wrote": "करते हैं",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_07",
+   "sound": "silence",
+   "wrote": "ಮುಂದ ಮಾರ್ಟಿದಾ ಕಾವಿಯಾರುವದ ವಹವಾದ ಏವರುವಶುತ್ತು ಮಾಮಾಗಾಸಿ ಕಾವಿಯಾರುವದ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_08",
+   "sound": "silence",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_09",
+   "sound": "silence",
+   "wrote": "ಕಾರವಿಸಿನ ಬರಿದ್ದನ ಮಾಗಿಸಿದ್ದರ ಉಪಗರ್ತಾಗಿದೆ ಸಂತರಿದಿಯಾಗಿದೆಗಿದೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_10",
+   "sound": "silence",
+   "wrote": "प्रस्तुत्र प्रस्तुत्र",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_13",
+   "sound": "silence",
+   "wrote": "ಮಾಡಿಂದ ಪ್ರಿವಾದಿಲ್ಲನ್ನಿ ಮತ್ತಗಿಂದ ಕೊಬಾಗಯಾಂಚೆನು.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_14",
+   "sound": "silence",
+   "wrote": "झाल झाल झाल",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_15",
+   "sound": "silence",
+   "wrote": "ಮಾಕಾಟನಿ ಮಾಕಾಟೆತಾದಾ ಮಾಕಾಟಾದಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_16",
+   "sound": "silence",
+   "wrote": "झाल झाल झाल",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_18",
+   "sound": "silence",
+   "wrote": "झाल झाल झाल",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_20",
+   "sound": "silence",
+   "wrote": "झाल झाल झाल",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_22",
+   "sound": "silence",
+   "wrote": "झाल झाल झाल",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_24",
+   "sound": "silence",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_00",
+   "sound": "fan",
+   "wrote": "प्रस्तुत्र प्रस्तुत्र",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_01",
+   "sound": "fan",
+   "wrote": "ಪಾಬಿದಾದಮಾನಮಾಗಾ ಬರಕಿದ ಕರಿದುವದ ವಿರಾಗಾಧಂದರಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_02",
+   "sound": "fan",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_04",
+   "sound": "fan",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_05",
+   "sound": "fan",
+   "wrote": "ಮುಡಿತರ ಮಾದರದಿಗಳಾನಿ ಮತ್ತರಾನಿದಿದ ಮನ್ಯಾಗಿದ ನಿದಿದಿದೆಯಾಗಿದಿದಿದಿದಿದಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_06",
+   "sound": "fan",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_07",
+   "sound": "fan",
+   "wrote": "ಕಾರ್ಣಾರಿದಿ ಪಾಗಾತಿಗೆ ಮರತಾರಿದಿದಿದದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_08",
+   "sound": "fan",
+   "wrote": "प्रति प्रति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_10",
+   "sound": "fan",
+   "wrote": "प्रस्तुति प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_11",
+   "sound": "fan",
+   "wrote": "ಬಲಿದಾರಿಂದೆ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_12",
+   "sound": "fan",
+   "wrote": "प्रश्चन प्रश्चन",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_13",
+   "sound": "fan",
+   "wrote": "ಪಾಗಿದ ಪಾಗಿದ ಪಾಗಿದ ಪಾಗಿದ ಪಾಗಿದ ಪಾಗಿದ ಪಾಗಿದ ಪಾಗಿದ ನಿದಿಕಿದ ಮಾಂಗಲ್ಲಿಂದು ಕಾಟಾಯಾರು.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_14",
+   "sound": "fan",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_15",
+   "sound": "fan",
+   "wrote": "ತಾರಿಗ ದಲ್ಲಿತುನ ಕಲದಿಂದರು ಅವರುತ್ತಾಕ್ಕೆ ರೆಸ್ಥರಾಗಿದಿದಿಂದರಿಂದರಿಗಳಾಗಿದರಿದಾಗಿ, ನಾವರಾಗರತಾನ ಕರೆತಕ್ಕುರಿದಿದಿದಿದಿದಿದಿದಿದಿದಿ!",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_16",
+   "sound": "fan",
+   "wrote": "प्यार काशिक, प्यार काशिक, प्यार काशिक",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_17",
+   "sound": "fan",
+   "wrote": "ಇದಿನ,ಇದಿನ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_18",
+   "sound": "fan",
+   "wrote": "शरेष्ट भ्रमन नौन्युत्यु सनना",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_20",
+   "sound": "fan",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_21",
+   "sound": "fan",
+   "wrote": "ಮಾಟ್ಸಾಯಿಲ್ಲಿ ಸಿಕದಿರಿದಿದುವರಾಗಿದಿದೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_22",
+   "sound": "fan",
+   "wrote": "अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_24",
+   "sound": "fan",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_00",
+   "sound": "cough",
+   "wrote": "अच्छू अच्छू अच्छू अच्छू अच्छू अच्छू",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_01",
+   "sound": "cough",
+   "wrote": "ನಾವಿಯಲ್ಲಿದಾಗಾ ಹನ್ನುವುದ್ದಾಗಾನ ಹನ್ನುವುದ್ದಾಗಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_02",
+   "sound": "cough",
+   "wrote": "चुप",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_03",
+   "sound": "cough",
+   "wrote": "ಮಾನಿೀಯಸೋದಿ ಬರಿತ್ತುತ್ತಿಮಾಗಾದೆನು ಸಮಾಖಿಸಿದಿದಿದೆನಡಾಡಿದುವೇಕ ಶಾಖಾನತಿಮಗಳಲ್ಲಾಗಾಏರ ಬೊಭುಂದಿದಿದ್ದಿದೆರ್ಲಾಗಿಸಿತ್ತರುಕ್ಕವುಡ್ಭರನತಿತ್ತರುಕ ಸಮಾಗಾಲಪ್ಪಮನ್ನು ಹೇಧಿತಿದ್ದಿದ್ದಿದೆಗಾಏತಯಲ್ಲಾಗಿಕೆಯನ ಛರಾಏಮಾಷಿಸಿದಿದಿದಿದಿದಿದಿದಿದಿದಿನಸ್ಲವಧ ಚ್ಕಹಖುತತವದಗಮಚಹೀಟಾಗರವಸಂಟಾಯದದಲ್ಸತದಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_04",
+   "sound": "cough",
+   "wrote": "कर दो कि अ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_05",
+   "sound": "cough",
+   "wrote": "ಬುದ ಲೈವಾಲ್. ಅಕ್...",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_06",
+   "sound": "cough",
+   "wrote": "अपने प्रवार को बचाने के लिए आपको प्रवार करें",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_07",
+   "sound": "cough",
+   "wrote": "ಅಂದಿಶ್ಯಾ ಅಂದಿಶ್ಯಾ",
+   "after_guard": "",
+   "flagged": "ಅಂದಿಶ್ಯಾ ಅಂದಿಶ್ಯಾ"
+  },
+  {
+   "clip": "ns_test_cough_08",
+   "sound": "cough",
+   "wrote": "अब अब",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_09",
+   "sound": "cough",
+   "wrote": "ಕೊಹ ಕೊಹ ಕೊಹ...",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_10",
+   "sound": "cough",
+   "wrote": "अख़बा",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_11",
+   "sound": "cough",
+   "wrote": "ಅಂದಿಶ್ಯಾ ಅಂದಿಶ್ಯಾ",
+   "after_guard": "",
+   "flagged": "ಅಂದಿಶ್ಯಾ"
+  },
+  {
+   "clip": "ns_test_cough_12",
+   "sound": "cough",
+   "wrote": "करते हैं",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_13",
+   "sound": "cough",
+   "wrote": "ಇಚ್ಚಿನು",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_14",
+   "sound": "cough",
+   "wrote": "कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_15",
+   "sound": "cough",
+   "wrote": "ಕಿಂಟವಾಯಿಲ್ಲೇನ ಇದಿವ ವಾಧಿದಿಧಿ ಗಾನುತಿದಮಿಲ್ಲಾಗೆ ಸಸಿತಿದಿದಿದಿ..",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_16",
+   "sound": "cough",
+   "wrote": "कर दो कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_17",
+   "sound": "cough",
+   "wrote": "ಪಿದ್ದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_18",
+   "sound": "cough",
+   "wrote": "अजय को कर दो अ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_19",
+   "sound": "cough",
+   "wrote": "ಸುವ್",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_20",
+   "sound": "cough",
+   "wrote": "अखुँ अखुँ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_21",
+   "sound": "cough",
+   "wrote": "ಕೊನ್ನು ಕೊನ್ನು",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_22",
+   "sound": "cough",
+   "wrote": "चु",
+   "after_guard": "",
+   "flagged": "चु"
+  },
+  {
+   "clip": "ns_test_cough_23",
+   "sound": "cough",
+   "wrote": "ಕೆಚ್ಚು",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_24",
+   "sound": "cough",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_00",
+   "sound": "crying",
+   "wrote": "सब्सक्राइब में कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_01",
+   "sound": "crying",
+   "wrote": "ಕೇರಣ್ ಪಾಗ್ರಾಯನ್ ಹೇಡಾರಾಯನ್ ಹೇಡಾರಾಯನ್",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_02",
+   "sound": "crying",
+   "wrote": "अजय को अ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_03",
+   "sound": "crying",
+   "wrote": "ಅದುನಿಸ್ತರಣಿದಿಸ್ತರಣಿದಿಸ್ತರಣಿಸ್ತರಣಿಸ್ತರಮಾಕೆಗೆ ಅವರಿಲಿಸ್ತ ಇಪತಿದ ಪಿದಿಯಾಗೆ..",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_04",
+   "sound": "crying",
+   "wrote": "आज अजय को अजय को कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_05",
+   "sound": "crying",
+   "wrote": "ಕರ್ಬುದಲ್ಲನ್ನೆ ಪೇಲ್ಡಡರ್ಗಾ ತೇರ್ರಾತ್ಥಮಿಡಿಸಾಷಂದಿಸಕ್ಕಾವಾಡು ನೋವಗಾವಿದಾಗಿದಂಗಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_08",
+   "sound": "crying",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_10",
+   "sound": "crying",
+   "wrote": "कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_11",
+   "sound": "crying",
+   "wrote": "ಮಾಗಿದೆ ಮಾಗಿದೆ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_12",
+   "sound": "crying",
+   "wrote": "अजय को हुआ है",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_13",
+   "sound": "crying",
+   "wrote": "ಅದಿಕಲಿದಿದಿದಿ..",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_14",
+   "sound": "crying",
+   "wrote": "आज ए ए",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_15",
+   "sound": "crying",
+   "wrote": "ಇಲ್ಲಾ ಇಲ್ಲಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_16",
+   "sound": "crying",
+   "wrote": "अजय को अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_17",
+   "sound": "crying",
+   "wrote": "ಆಲ್ಲಿದ ಸಾವಾದಿದ ಬಾಗಾಯನಿ ಅಲ್ಲಿದ ಕೊಳರಾದರಂದರಂದರಂದರಂದರಂದರಂದರಂದರಂದರಂದರಂದರಳಾದರಾದರಾದಹೇವಾಗೆ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_18",
+   "sound": "crying",
+   "wrote": "आज आज आज आज आज आज",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_20",
+   "sound": "crying",
+   "wrote": "मैं अ अ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_22",
+   "sound": "crying",
+   "wrote": "प्रश्न प्रश्न प्रश्न",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_24",
+   "sound": "crying",
+   "wrote": "अजय को अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_00",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_02",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_03",
+   "sound": "beep",
+   "wrote": "ಇಕ್ಕರಿವಾತಿಂದು ಹಾನಾದಿತ್ತಿ ಹಿಸ್ತಿದುಂದಿನ್ನು ಹೇಶ್ವರಾನ್ನಾದಿದಿಮನ್ನು ಹೇಶ್ವರಾನ್ನು ಹೇಶ್ವರಾನ್ನು.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_04",
+   "sound": "beep",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_06",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_07",
+   "sound": "beep",
+   "wrote": "ಬಿರಿದಿದ್ದರಾಗಿ ಮಾದಿದ್ದರಾಗಿ ಮಾದಿದ್ದರಾಗಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_08",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_09",
+   "sound": "beep",
+   "wrote": "ತಿತ್ತಿದಿನ ತಿತ್ತಿದಿನ ಕರಾಓಗದು ಇಶಿರಾಯಾಮಚಿದ ದಿನಿದಿನ ಆಶಿದಿದಿದೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_10",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_11",
+   "sound": "beep",
+   "wrote": "ಪಾಗಲಿನ ಹೇಟಿದೆಗಲ್ಲಿ ಮನ್ನುಕ್ಕದಾಗವಿದ್ದರಎನಿ ಅವರಾದಿನ ಹೇಟದದಾಗವಾಕೆ, ಹೇಟದದದದದದಬಾಗೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_12",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_13",
+   "sound": "beep",
+   "wrote": "ಗೆರಿಸ್ತಿ ಅತರಿಕಿದಿ ಅವರಿಸ್ತಿದಿಂದು.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_14",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_16",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_17",
+   "sound": "beep",
+   "wrote": "ಬಾಗಿದಿನಿದಿ ಬಾಗಿದಿದಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_18",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_20",
+   "sound": "beep",
+   "wrote": "कि अ अ कि अ अ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_22",
+   "sound": "beep",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_23",
+   "sound": "beep",
+   "wrote": "ಪಾಬಿದಾದಾ ಮಾಮಾಗಾಯಾಕಿಂದರ ಶಿರಿದಿಂದರ ಹನ್ನಿಂದರ ಹನ್ನಿದಾದಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_00",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_01",
+   "sound": "bustle",
+   "wrote": "ಮಪ ಮಿಂಡಿಪ್ಪರ ನದಿದ ಹಳತರಿಮತ್ತಗಿಂದ ಕೊಬಾಗಯಾರಿಯನ ಕರಿಸಿದಗಿರಿದಿದ ಕಾನೆಯನ್ನು ಸಮತಗರ್ಯರಿದಿಂದನ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_02",
+   "sound": "bustle",
+   "wrote": "करते हैं",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_03",
+   "sound": "bustle",
+   "wrote": "ಕಡಾಲಾವದದ ಮಾಟಾಯನ್ನು ಅವದಾದಲ್ಲಿ ಗಾತಿದಗಳದಿಂದಿಂದಿ ಕಡಾಲಾವದದ ಮಾಟಾಯನ್ನು ಅವದದಲ್ಲಿ ನಾಗರತ್ತಮಾಟಿದಿಂದಿಂದಿಂದಿಂದಿಂದಿಂದಿಂದಿಂದಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_04",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_06",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_07",
+   "sound": "bustle",
+   "wrote": "ಸಿದಿಯಾಗಿ ಕೇರುಗಳ್ಡಿರು ಸಿದಿಯಾಗಿ ಸಾಧರಾನ್ನು ಸುತ್ತರಾನ್ನು ಸಿದಿಯಾಗಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_08",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_09",
+   "sound": "bustle",
+   "wrote": "ಪರಾಗಿ ಸಿರಿಗಾರಿದ ನೀವರಿದಿದಿರು ಸಂಸಿದ್ದರಿಡಿನ ಪರಾಗಿ ಸುತ್ತರಿದಿದಿದೆಗಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_10",
+   "sound": "bustle",
+   "wrote": "प्रस्तुत करें",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_11",
+   "sound": "bustle",
+   "wrote": "ಪರತರಿನ ಸಮದಿಲಿದ ರುಡುವರ್ಳಾಗಿದ ಸಿಕ್ಕಲ ಸಾನದರದ್ದಲದಿದೆದಲ್ಲಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_12",
+   "sound": "bustle",
+   "wrote": "प्राप्त करें",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_13",
+   "sound": "bustle",
+   "wrote": "ಹಾವಬಾ ಮಾಲಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_14",
+   "sound": "bustle",
+   "wrote": "प्रस्तुति प्रस्तुति",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_15",
+   "sound": "bustle",
+   "wrote": "ಕಾರವಿನಿನ ಬಿದಿದಾರಿದಿಂದಿಂದಿ ಉಪಗರ್ಕುತ್ತಾಲು, ಸರಿದಿರಾಗಿಸುತ್ತಾಲು ಕರಿಸಿದಾರಿದಾರಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_16",
+   "sound": "bustle",
+   "wrote": "अजय को अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_17",
+   "sound": "bustle",
+   "wrote": "ಮಾವರಿಗಳಿದಿದೆಗಳಿಲ್ಲಾಗರಾಗರಾಗಳಿದೆಗಳಿದೆಗಳಿದಿದಿದಿದಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_18",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_19",
+   "sound": "bustle",
+   "wrote": "ಈ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_20",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_21",
+   "sound": "bustle",
+   "wrote": "ಮಾನ್ನಿಗಿಂದರಿದುವಾದಿದಿದೆ ಕತ್ತಿಗಿದೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_22",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो कर दो कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_24",
+   "sound": "bustle",
+   "wrote": "कर दो कर दो",
+   "after_guard": "",
+   "flagged": ""
+  }
+ ],
+ "parrotlet.A": [
+  {
+   "clip": "ns_test_silence_02",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_03",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_05",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_07",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_08",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_09",
+   "sound": "silence",
+   "wrote": "Patient is having fever, cough and cold. I am prescribing Dolo 650 Crocin 625",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_10",
+   "sound": "silence",
+   "wrote": "Patient is having fever, cough and cold. I am prescribing Dolo 650 tablet to take three times a day for at least five days. Avoid eating junk food. Complete rest for atleast one week.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_11",
+   "sound": "silence",
+   "wrote": "Okay. So, I'll just write it down for you and then we can discuss this in detail later on when the reports come back.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_12",
+   "sound": "silence",
+   "wrote": "Okay. So, I'll just write it down for you and then we can discuss this in detail later on when the reports come back.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_13",
+   "sound": "silence",
+   "wrote": "Okay. So, I'll just write it down for you and then we can discuss this in detail later on when the reports come back.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_16",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_17",
+   "sound": "silence",
+   "wrote": "Patient is having fever, cough and cold. I am prescribing Dolo 650 Crocin 625",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_19",
+   "sound": "silence",
+   "wrote": "Patient is having fever, cough and cold. I am prescribing Dolo 650 Crocin 625",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_20",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_silence_22",
+   "sound": "silence",
+   "wrote": "Okay.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_fan_12",
+   "sound": "fan",
+   "wrote": "I have a pain in my back and I don't know why",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_00",
+   "sound": "cough",
+   "wrote": "I have a pain in my back and I can barely move",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_01",
+   "sound": "cough",
+   "wrote": "My muscles feel tired and painful after exercise.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_04",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_05",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_07",
+   "sound": "cough",
+   "wrote": "I feel chest pain after running or making any effort.",
+   "after_guard": "",
+   "flagged": "I feel chest pain after running or making any effort."
+  },
+  {
+   "clip": "ns_test_cough_08",
+   "sound": "cough",
+   "wrote": "i have a pain in my back",
+   "after_guard": "",
+   "flagged": "i"
+  },
+  {
+   "clip": "ns_test_cough_09",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_13",
+   "sound": "cough",
+   "wrote": "i can't walk, my knee hurts",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_14",
+   "sound": "cough",
+   "wrote": "i have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_15",
+   "sound": "cough",
+   "wrote": "আমার কাঁধে খুব ব্যথা",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_16",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_18",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_19",
+   "sound": "cough",
+   "wrote": "I have pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_21",
+   "sound": "cough",
+   "wrote": "I have a pain in my back and I can barely move",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_22",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_24",
+   "sound": "cough",
+   "wrote": "I have a pain in my back",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_14",
+   "sound": "crying",
+   "wrote": "[NO SPEECH]",
+   "after_guard": "",
+   "flagged": ""
+  }
+ ],
+ "whisper.B.raw.raw": [
+  {
+   "clip": "ns_test_cough_00",
+   "sound": "cough",
+   "wrote": "एक्यू इसे लो अग़",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_01",
+   "sound": "cough",
+   "wrote": "ಅನಿವಿದಿ ಹೇಯಾವಾದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ ಕೇಸ್ತಾರಿಯಾನಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದ� ಕೇಮಿಸ್ತು ಮಾನುದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದ�",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_02",
+   "sound": "cough",
+   "wrote": "पुछे कह, कह, कह",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_03",
+   "sound": "cough",
+   "wrote": "ಕೊಹನ್ನಾಗಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿ�",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_04",
+   "sound": "cough",
+   "wrote": "प्रशान पड़कर अपने दिखाई नहीं जाएगा",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_05",
+   "sound": "cough",
+   "wrote": "ಪಾಪ್ಪಾಪ್ ಕೊಂಟರಾನ್ನಾಗಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದ� ಹಾಕ್ಕಿಸ್ತಿದಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_06",
+   "sound": "cough",
+   "wrote": "एकुट हेलो",
+   "after_guard": "",
+   "flagged": "हेलो"
+  },
+  {
+   "clip": "ns_test_cough_07",
+   "sound": "cough",
+   "wrote": "ಅನ್ಯಿಷ್ಯಾ ಅಂಟಿಶಿಯಾ",
+   "after_guard": "",
+   "flagged": "ಅನ್ಯಿಷ್ಯಾ ಅಂಟಿಶಿಯಾ"
+  },
+  {
+   "clip": "ns_test_cough_08",
+   "sound": "cough",
+   "wrote": "बिल्कुल प्यूँ अख़वद",
+   "after_guard": "",
+   "flagged": "बिल्कुल प्यूँ"
+  },
+  {
+   "clip": "ns_test_cough_09",
+   "sound": "cough",
+   "wrote": "ಕೇಮಿಯಿಸ್ತು ಕಿಮಿಯಿಸ್ತು ಕಾಬಾಗಿಸ್ತು ಕಾಬಾಗಿಸ್ತು ಕಾಬ ಸಿರಿಸ್ತಿದರಾಗಾರೆ ಸಿರಿಸ್ತಿದರಾಗಾರೆ ಸಿರಿಸ್ತಿದರಾಗ�",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_10",
+   "sound": "cough",
+   "wrote": "अहम अहम तुझे अखिया",
+   "after_guard": "",
+   "flagged": "अहम अहम"
+  },
+  {
+   "clip": "ns_test_cough_11",
+   "sound": "cough",
+   "wrote": "ಮಾಡಿನಾದಿಲ್ಲಿಲ್ಲಾಗಾರಾಗಾಗಾರಾಗಾಗಾಗಾಗಾಗಾಗಾಗಾಗಾ ಇಶ್ಯಾ ಅಂಟಿಶಿಳಾ",
+   "after_guard": "",
+   "flagged": "ಇಶ್ಯಾ"
+  },
+  {
+   "clip": "ns_test_cough_12",
+   "sound": "cough",
+   "wrote": "प्यार देखते हैं कह ख़ू कुछ, कुछ, अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_13",
+   "sound": "cough",
+   "wrote": "ಅನಿಯಲ್ಲಿದಾಗಾದೆಗಾದೆಗಾದಾಗಾದಾಗಾದಾಗಾದಾಗಾದಾಗಾದ� ಅವರುದ್ದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದ�",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_14",
+   "sound": "cough",
+   "wrote": "एक्शन कर दो",
+   "after_guard": "",
+   "flagged": "एक्शन"
+  },
+  {
+   "clip": "ns_test_cough_15",
+   "sound": "cough",
+   "wrote": "ಕಾಕಾಕಾಕಾಕಾ ತೋಮೀ ಇಳ್ದಿ ಲಾಗಳಿಸಿಲ್ಲಿ ಎಧುಂದರಿಗೆ ಮುಯಾಂಡಿದರಿಸಪಾ ಕೊನ್ನಿದಿಗಳಿದಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_16",
+   "sound": "cough",
+   "wrote": "अख़बा अख़ब अख़ब",
+   "after_guard": "",
+   "flagged": "अख़बा"
+  },
+  {
+   "clip": "ns_test_cough_17",
+   "sound": "cough",
+   "wrote": "ಪಾತ್ತದವಿದೆಗಿದೆಗೆ ಇಲ್ಲಿಕೆ ಸಾಗಳಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದಾಗಿದ� ಇಲ್ಲಿಸ್ತಿಂಗಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿ ಕೊಹಕುಕುಕು",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_18",
+   "sound": "cough",
+   "wrote": "अग़ अख़वँ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_19",
+   "sound": "cough",
+   "wrote": "ಶಾಮಾಲಿಂದದಿಂದಿಂದಿಂದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_20",
+   "sound": "cough",
+   "wrote": "कुछ कूँ हु कुछ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_21",
+   "sound": "cough",
+   "wrote": "ಕೊಹತ್ತಿಗಿಲ್ಲಿಸ್ಲಿ ಮಾನಿಸಿವಗಿಸ್ತಿಂದಿದಿದಿದಿದೆಗೆ. ಕೋವ್ ಕೋಲ್ ಅಕ್ಕಾ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_22",
+   "sound": "cough",
+   "wrote": "अगर आप इस विशेष पर प्रशान नहीं हो तो आप इस विशेष प",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_cough_23",
+   "sound": "cough",
+   "wrote": "ಇಚ್ಚುವ್ ಕೆಟ್ಟುಂ ಕೊಲ್ಲಿಸ್ತಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿದಿ ಸಾರಿ ಸಹಾದೆರಿಲ್ಲಾಗುಂದಾಗುಂದಾಗುಂದಾಗುಂದಾಗುಂದಾಗ�",
+   "after_guard": "",
+   "flagged": "ಇಚ್ಚುವ್"
+  },
+  {
+   "clip": "ns_test_cough_24",
+   "sound": "cough",
+   "wrote": "तर खुश अजय को प्रशान दिया था",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_00",
+   "sound": "crying",
+   "wrote": "हाँ अजय को अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_01",
+   "sound": "crying",
+   "wrote": "ಸಿರಮದಲ್ಲವಾದ ರಖುದುರುವರ್ಕಿ. ಸಾರಿದಾಗಿದಿದಿ ಮಾಗಾದಿದಿದಿದಿದಿದಿದಿದಿದ ಮಾಗಾರಿದಿದಿ. ಮಿಂದಿದಿನ್ನು ಸಾಗಿದಿದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ದಿದ್ ತ್ರಿಬ್ಬದ್ದಾರಾಂದಲ್ಲಕ ಪದತಿದ್ದಿಯತ್ತಿಯಂಚ್ಕಹ ವಗ್ರತ್ತ�",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_02",
+   "sound": "crying",
+   "wrote": "अजय को अ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_03",
+   "sound": "crying",
+   "wrote": "ಮಾಕಾವಾಗಿಂದರಾ ಮಾಕಾವಾಗಿಂದರಾ ಮಾಕಾವಾಗಿಂದರಾ ಮೇದ್ದರಾಲಿತಿಂದರಾಲಿತಾಗೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_04",
+   "sound": "crying",
+   "wrote": "आज आज तुम पर प्रशान नहीं है। आज दिया है",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_05",
+   "sound": "crying",
+   "wrote": "ಮಾಕದಲ್ಲಿಶಾರಿಲ್ಲಿಸಿದೆನಿದಾಗಿ ಮಾಕದಲ್ಲಿಸಿದೆನಿದಾಗಿ ಮಾಯಾಗಿಂದಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_06",
+   "sound": "crying",
+   "wrote": "अजय को अजय को करते हैं",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_07",
+   "sound": "crying",
+   "wrote": "ಹಾರಾಯಾ ಹಾರಾಯಾ ಇಲ್ಲಿ ಬಾವಾದಿ ರಾಪಾಲಿ ನಾಂಚಿದರಾಗೆ ಇವರಿಂದಿಗಿ ಇವರಿಂದಿಗಿ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_08",
+   "sound": "crying",
+   "wrote": "आज आज आज आज",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_10",
+   "sound": "crying",
+   "wrote": "आज पुराव नहीं जाएगा अजय को आँ अजय को आँ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_11",
+   "sound": "crying",
+   "wrote": "ಸಿಮಲಿದು ಸಿಮಲಿದು",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_12",
+   "sound": "crying",
+   "wrote": "अजय को अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_13",
+   "sound": "crying",
+   "wrote": "ಮಾಗಳಾಗಿಂದಿಗಿದ್ದರಿಗಿದ್ದರಿಗಿದ್ದರಿಗಿದ್ ಅದಾರಿಸ್ತಿಕಗ್ಗಮ್ಪಪ್ಪಢುಕರಾ ಮಿನಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_14",
+   "sound": "crying",
+   "wrote": "आज आज आज हुआए",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_15",
+   "sound": "crying",
+   "wrote": "ಇಯುಗಗೆ ಕಿಟಗಳುದ ಸ್ರ್ಛಿದು ಕರ್ನಂದಾಗಿ. ಮಾಗಿದಾಗಾರಾಗಾಗಾರಾಗಾಗಾಗಾ ಇಲ್ಲಾ ಇಲ್ಲಾ ಮುವುವುವು",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_16",
+   "sound": "crying",
+   "wrote": "आज आज पर प्रशान नहीं गया आज तुम पर प्रशान नहीं रहे थे आज आज तुम पर प्रशान नहीं है। करते हैं",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_17",
+   "sound": "crying",
+   "wrote": "ಮಾಗ್ ಆಾರ್ ಅಳಾಗುವೆ ಛಾಳಾ.. ಅಲ್ಲಾಗಿದಿ ತಾಲ್ಲಿದಿ ಅಲ್ಲಾಗಿದಿ ಆಲ್ಲಿಕಾನಿದಿದಿದಿದಿದಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_18",
+   "sound": "crying",
+   "wrote": "आज आज आज आज आज आज",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_19",
+   "sound": "crying",
+   "wrote": "ಮಾನ್ನು ಮಾನ್ನು ಮಾನ್ನಾಗಿ ಮಾನ್ನಾಗಿ ಮಾಗಿದಿದಿದಿದಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_20",
+   "sound": "crying",
+   "wrote": "आज पुरावा नहीं जाएगा आज दिखाई था",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_21",
+   "sound": "crying",
+   "wrote": "ಅವರಾವ್ ಮಾಗಿಯಾರ್ಲಿ ಮಾಗಿಯಾರ್ಲಿ ಇದಿದಾಗಾಗಿದೆ ಹಿತ್ತುದೆಗಾಗಿದೆ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_22",
+   "sound": "crying",
+   "wrote": "पूछ पूछ पूछ शुभाव ओओओ शुभाव",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_23",
+   "sound": "crying",
+   "wrote": "ಹತ್ಬ ಹಿಂದೆ ದೂಕ್ಕು ಹಾಯಾದ್ದು! ಇಂದುವಱ್ಗಂದಿ...",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_24",
+   "sound": "crying",
+   "wrote": "नाई अन्नाई अजय को अजय को आज",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_01",
+   "sound": "beep",
+   "wrote": "ಮಿಂಗಾ ಕುರುತ್ತಿದ್ದಾನಾಗಾರಿದ ಸಾಥರಿಯಿದಿದ್ದಾನಾಗಾರಿಕೆ ನಾವದಾಗಾರಿದೆನಾಗಾರಿದಾನ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_03",
+   "sound": "beep",
+   "wrote": "ಬಿಪ್ ન mysteri ತಿಂದಿದಿತ್ತುಂದಿತ್ತುಂದಿದಿದಿದ್ದೇನ್ನು ಕ್ರಮಾನ್ನು ಮಿಡಿವಾದಿದ್ದಿದ್ದಿದಿದ್ದಿಗೆಗಸ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_beep_20",
+   "sound": "beep",
+   "wrote": "बीड़ बीड़ बीड़ बीड़ कर दो बीड़ बीड़ बीड़ बीड़ बीड़ बीड़",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_02",
+   "sound": "bustle",
+   "wrote": "कर दो",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_03",
+   "sound": "bustle",
+   "wrote": "ಮಾಡಿಯಾಂಗನ್ನು ಕಲಾರುನ್ನು ಕಾರಿಕೆರುದು. ಇದ್ದರಿ ಸಾನ್ನುನ್ನುದ್ದರಿಕಾಯ ಕಾರಿಲಿ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_06",
+   "sound": "bustle",
+   "wrote": "लूज़ दूज़ लूज़ लूज़ लूज़",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_11",
+   "sound": "bustle",
+   "wrote": "ಸಿಸ್ತರವ್ಮನ್ನು ಸೆರಬೆಗಿಸು ನಾವಾಗಿದಿದೆ.",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_12",
+   "sound": "bustle",
+   "wrote": "अजय को",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_bustle_15",
+   "sound": "bustle",
+   "wrote": "ಮಾಗಿ ಅಪಾದಿಲ್ಲಿ ಹೇಲ್ಬಾಗಿದೆ",
+   "after_guard": "",
+   "flagged": ""
+  }
+ ],
+ "parrotlet.B.raw.raw": [
+  {
+   "clip": "ns_test_cough_11",
+   "sound": "cough",
+   "wrote": "અચ્છા",
+   "after_guard": "",
+   "flagged": "અચ્છા"
+  },
+  {
+   "clip": "ns_test_cough_20",
+   "sound": "cough",
+   "wrote": "আহ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_00",
+   "sound": "crying",
+   "wrote": "আ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_10",
+   "sound": "crying",
+   "wrote": "আ উম ആ ആ",
+   "after_guard": "",
+   "flagged": ""
+  },
+  {
+   "clip": "ns_test_crying_16",
+   "sound": "crying",
+   "wrote": "ആ",
+   "after_guard": "",
+   "flagged": ""
+  }
+ ]
+}

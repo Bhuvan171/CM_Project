@@ -1,0 +1,247 @@
+"""Thin wrappers around the off-the-shelf models. Nothing here is trained by us."""
+import json, os, subprocess, tempfile
+from pathlib import Path
+import numpy as np, soundfile as sf, torch, librosa
+from .data import ROOT, SR
+from . import normalize as N
+
+M = ROOT / "models"
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+LANG = {"hi": "hindi", "kn": "kannada", "en": "english"}
+
+
+def batched(clips, bs):
+    """Yield index batches, longest first, so batches have similar lengths; short clips go in bigger batches."""
+    o = sorted(range(len(clips)), key=lambda i: -len(clips[i])); i = 0
+    while i < len(o):
+        n = bs * (1 if len(clips[o[i]]) > 12 * SR else 2 if len(clips[o[i]]) > 5 * SR else 3); yield o[i:i + n]; i += n
+
+
+def run_batches(clips, bs, fn):
+    """fn(list of clips) -> texts, over all clips. If the shared GPU is full, halve the batch; if one clip fails, wait and retry."""
+    import time
+    out = [""] * len(clips); q = list(batched(clips, bs)); waits = 0
+    while q:
+        b = q.pop(0); oom = False
+        try:
+            for i, t in zip(b, fn([clips[i] for i in b])): out[i] = t.strip()
+        except torch.OutOfMemoryError: oom = True
+        torch.cuda.empty_cache()
+        if not oom: waits = 0; continue
+        if len(b) > 1: q[:0] = [b[:len(b) // 2], b[len(b) // 2:]]
+        else:
+            waits += 1
+            if waits > 90: raise RuntimeError("GPU stayed full for 30 minutes")
+            time.sleep(20); q.insert(0, b)
+    return out
+
+
+class Parrotlet:
+    """ekacare/parrotlet-a-2.5-pro. Same steps as the authors' `transcribe`, but batched.
+
+    Every clip is padded to 30 s by the feature extractor, so all prompts have equal length.
+    Clips over 30 s would be cut silently by the model; we refuse them instead.
+    """
+    name = "parrotlet"
+
+    def __init__(self, bs=8):
+        from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer, WhisperFeatureExtractor
+        p = M / "parrotlet"; self.bs = bs
+        torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True   # 2.7x faster, same text on 178 of 179 test clips
+        self.fe = WhisperFeatureExtractor.from_pretrained(p / "encoder")
+        # full precision, as in the authors' loader: half precision changed outputs on no-speech clips
+        from transformers import WhisperConfig
+        from transformers.models.whisper.modeling_whisper import WhisperEncoder
+        from safetensors.torch import load_file
+        self.enc = WhisperEncoder(WhisperConfig.from_pretrained(p / "encoder"))
+        self.enc.load_state_dict(load_file(p / "encoder" / "model.safetensors"))
+        self.enc = self.enc.to(DEV, torch.float32).eval()
+        c = json.loads((p / "projector" / "config.json").read_text()); self.k = c["encoder_projector_ds_rate"]
+        sd = torch.load(p / "projector" / "pytorch_model.bin", map_location="cpu", weights_only=True)
+        self.l1 = torch.nn.Linear(c["encoder_dim"] * self.k, c["linear_hidden_dim"])
+        self.l2 = torch.nn.Linear(c["linear_hidden_dim"], c["llm_dim"])
+        self.l1.load_state_dict({k.split(".")[-1]: v for k, v in sd.items() if "linear1" in k})
+        self.l2.load_state_dict({k.split(".")[-1]: v for k, v in sd.items() if "linear2" in k})
+        self.l1, self.l2 = self.l1.to(DEV, torch.float32), self.l2.to(DEV, torch.float32)
+        self.tok = AutoTokenizer.from_pretrained(p / "decoder")
+        self.dec = AutoModelForCausalLM.from_pretrained(p / "decoder", torch_dtype=torch.float32).to(DEV).eval()
+        pr = ("<bos><start_of_turn>user\nYou are transcriptionist. Transcribe the audio given to you in verbatim manner. "
+              "It can be in any language in India.\n\n<|audio_bos|><audio><|audio_eos|> Transcribe this audio.<end_of_turn>\n<start_of_turn>model\n")
+        ids = self.tok(pr, add_special_tokens=False)["input_ids"]; a = ids.index(self.tok.convert_tokens_to_ids("<audio>"))
+        e = self.dec.get_input_embeddings()
+        with torch.no_grad(): self.pre, self.post = (e(torch.tensor([x], device=DEV)) for x in (ids[:a], ids[a + 1:]))
+
+    @torch.no_grad()
+    def _batch(self, cl):
+        assert all(len(c) <= 30 * SR for c in cl)
+        f = self.fe(cl, sampling_rate=SR, return_tensors="pt").input_features.to(DEV, torch.float32)
+        h = self.enc(f).last_hidden_state; B, T, C = h.shape
+        h = h[:, : T // self.k * self.k].reshape(B, T // self.k, C * self.k)
+        h = self.l2(torch.relu(self.l1(h)))
+        x = torch.cat([self.pre.expand(B, -1, -1), h, self.post.expand(B, -1, -1)], 1)
+        g = self.dec.generate(inputs_embeds=x, attention_mask=torch.ones(x.shape[:2], dtype=torch.long, device=DEV),
+                              max_new_tokens=256 if len(cl[0]) <= 15 * SR else 440, do_sample=False,
+                              repetition_penalty=1.2, pad_token_id=self.tok.pad_token_id, eos_token_id=self.tok.eos_token_id)
+        return self.tok.batch_decode(g, skip_special_tokens=True)
+
+    def __call__(self, clips, lang): return run_batches(clips, self.bs, self._batch)
+
+
+class Whisper:
+    """openai/whisper-large-v3 with its standard safeguards (temperature fallback, no-speech rule) left on."""
+    name = "whisper"
+    # Loop check on token ids. The usual 1.35 rejects 64% of correct ~24 s Hindi and 100% of correct Kannada dev transcripts
+    # (highest true values 1.76 and 3.29; a phrase looped 10 times scores 6.7 and 9.6), so each language has its own limit.
+    LOOP = {"hi": 2.4, "kn": 4.0, "en": 1.35}
+    # Output length limit, tokens per second of audio (+40): above nearly all real dev turns. Without it one looping clip holds up its whole batch.
+    RATE = {"hi": 25, "kn": 40, "en": 25}
+
+    def __init__(self, bs=8):
+        from transformers import WhisperForConditionalGeneration, WhisperProcessor
+        p = M / "whisper"; self.bs = bs; self.p = WhisperProcessor.from_pretrained(p)
+        self.m = WhisperForConditionalGeneration.from_pretrained(p, torch_dtype=torch.float16).to(DEV).eval()
+
+    @torch.no_grad()
+    def _batch(self, cl, lang):
+        x = self.p(cl, sampling_rate=SR, return_tensors="pt", return_attention_mask=True)
+        g = self.m.generate(x.input_features.to(DEV, torch.float16), attention_mask=x.attention_mask.to(DEV),
+                                language=LANG[lang], task="transcribe", return_timestamps=True, max_new_tokens=min(440, int(self.RATE[lang] * len(cl[0]) / SR) + 40),
+                                temperature=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0), compression_ratio_threshold=self.LOOP[lang],
+                                logprob_threshold=-1.0, no_speech_threshold=0.6, condition_on_prev_tokens=False)
+        return self.p.batch_decode(g, skip_special_tokens=True)
+
+    def __call__(self, clips, lang): torch.manual_seed(0); return run_batches(clips, self.bs, lambda c: self._batch(c, lang))
+
+
+class WhisperFT:
+    """IISc Whisper-medium fine-tunes (vasista22/whisper-<lang>-medium) and our further fine-tunes of them.
+
+    They were trained without timestamps, and their generation config has no language table, so the
+    four start tokens are given directly and decoding is plain greedy with the same length cap as Whisper.
+    """
+    def __init__(self, path, lang, model=None, proc=None, bs=16):
+        from transformers import WhisperForConditionalGeneration, WhisperProcessor
+        self.lang, self.bs = lang, bs; self.name = Path(str(path)).name if path else "ft"
+        self.p = proc or WhisperProcessor.from_pretrained(path)
+        self.m = model or WhisperForConditionalGeneration.from_pretrained(path, torch_dtype=torch.float16).to(DEV).eval()
+        self.prompt = self.prompt_ids(self.p, lang)
+
+    @staticmethod
+    def prompt_ids(proc, lang):
+        return proc.tokenizer.convert_tokens_to_ids(["<|startoftranscript|>", f"<|{lang}|>", "<|transcribe|>", "<|notimestamps|>"])
+
+    @torch.no_grad()
+    def _batch(self, cl):
+        from transformers.generation.utils import GenerationMixin
+        x = self.p.feature_extractor(cl, sampling_rate=SR, return_tensors="pt").input_features.to(DEV, self.m.dtype)
+        d = torch.tensor([self.prompt] * len(cl), device=DEV)
+        g = GenerationMixin.generate(self.m, input_features=x, decoder_input_ids=d, do_sample=False, num_beams=1, use_cache=True,   # their config turns the cache off
+                                     begin_suppress_tokens=[220],   # their config also forbids ending at once (token 50257), i.e. an empty answer
+                                     max_new_tokens=min(440, int(Whisper.RATE[self.lang] * len(cl[0]) / SR) + 40))
+        return self.p.tokenizer.batch_decode(g[:, len(self.prompt):], skip_special_tokens=True)
+
+    def __call__(self, clips, lang=None):
+        assert lang in (None, self.lang), (lang, self.lang)
+        return run_batches(clips, self.bs, self._batch)
+
+
+class OmniCTC:
+    """Second listener and word aligner: omniASR-CTC-1B-v2 (frame-by-frame, no language-model decoder).
+
+    Only the characters of the recording's own script (plus Latin and digits) are kept.
+    """
+    name = "omni"
+    FPS = 50.0
+
+    def __init__(self):
+        from transformers import Wav2Vec2ForCTC
+        p = M / "omni_ctc"
+        self.m = Wav2Vec2ForCTC.from_pretrained(p, torch_dtype=torch.float16).to(DEV).eval()
+        self.vocab = json.loads((p / "vocab.json").read_text("utf8")); self.blank = self.m.config.pad_token_id
+        pc = json.loads((p / "preprocessor_config.json").read_text()); self.norm = pc.get("do_normalize", True)
+        self.sub = {l: script_vocab(self.vocab, self.blank, l) for l in ("hi", "kn", "en")}
+
+    @torch.no_grad()
+    def logprobs(self, y, lang, win=12.0, ctx=2.0):
+        """Whole-recording log-probs (frames x script characters) from overlapping windows."""
+        ids, _ = self.sub[lang]; n = int(np.ceil(len(y) / SR * self.FPS)); out = np.full((n, len(ids)), -20.0, np.float32)
+        W, C = int(win * SR), int(ctx * SR); st = list(range(0, len(y), W)); idx = torch.tensor(ids, device=DEV)
+        for k in range(0, len(st), 8):
+            part = st[k:k + 8]; xs = []
+            for s in part:
+                a, b = s - C, s + W + C
+                x = np.pad(y[max(0, a):min(len(y), b)], (max(0, -a), max(0, b - len(y))))
+                xs.append((x - x.mean()) / (x.std() + 1e-7) if self.norm else x)
+            lp = self.m(torch.tensor(np.stack(xs), device=DEV, dtype=torch.float16)).logits[:, :, idx].float().log_softmax(-1).cpu().numpy()
+            c = int(ctx * self.FPS)
+            for s, l in zip(part, lp):
+                f = int(round(s / SR * self.FPS)); q = l[c:c + int(win * self.FPS)]; q = q[: n - f]; out[f:f + len(q)] = q
+        return out
+
+
+def script_vocab(vocab, blank, lang):
+    """(token ids kept, characters) with the blank first; characters[0] == ''."""
+    rng = {"hi": (0x0900, 0x097F), "kn": (0x0C80, 0x0CFF), "en": (0, 0)}[lang]
+    keep = [(i, t) for t, i in vocab.items() if len(t) == 1 and i != blank and
+            (rng[0] < ord(t) <= rng[1] or t in "abcdefghijklmnopqrstuvwxyz0123456789" or t in " |")]
+    keep.sort(); return [blank] + [i for i, _ in keep], [""] + [" " if t == "|" else t for _, t in keep]
+
+
+class Sortformer:
+    """NVIDIA streaming Sortformer v2 (CC BY 4.0): 80 ms activity probabilities for up to 4 speakers."""
+    HOP = 0.08
+
+    def __init__(self):
+        from nemo.collections.asr.models import SortformerEncLabelModel
+        f = next((M / "sortformer").glob("*.nemo"))
+        self.m = SortformerEncLabelModel.restore_from(str(f), map_location=DEV, strict=False).eval()
+        s = self.m.sortformer_modules  # the "very high latency" offline setting from the model card
+        s.chunk_len, s.chunk_right_context, s.fifo_len, s.spkcache_update_period, s.spkcache_len = 340, 40, 40, 300, 188
+        s._check_streaming_parameters()
+
+    def __call__(self, y):
+        with tempfile.TemporaryDirectory() as d:
+            p = f"{d}/a.wav"; sf.write(p, y, SR)
+            _, t = self.m.diarize(audio=[p], batch_size=1, include_tensor_outputs=True, verbose=False)
+        return np.asarray(t[0].squeeze(0).float().cpu())
+
+
+class Titanet:
+    """Voice embeddings for the owner check."""
+    def __init__(self):
+        from nemo.collections.asr.models import EncDecSpeakerLabelModel
+        self.m = EncDecSpeakerLabelModel.restore_from(str(next((M / "titanet").glob("*.nemo"))), map_location=DEV).eval()
+
+    @torch.no_grad()
+    def __call__(self, clips, bs=32):
+        E = np.zeros((len(clips), 192), np.float32)
+        for b in batched(clips, bs):
+            L = torch.tensor([len(clips[i]) for i in b], device=DEV)
+            x = torch.zeros(len(b), int(L.max()), device=DEV)
+            for j, i in enumerate(b): x[j, : len(clips[i])] = torch.tensor(clips[i], device=DEV)
+            _, e = self.m.forward(input_signal=x, input_signal_length=L)
+            E[b] = torch.nn.functional.normalize(e.float(), dim=-1).cpu().numpy()
+        return E
+
+
+class Silero:
+    """Voice detector: probability of speech every 32 ms."""
+    HOP = 0.032
+
+    def __init__(self):
+        from silero_vad import load_silero_vad
+        torch.set_num_threads(4); self.m = load_silero_vad(onnx=False)
+
+    @torch.no_grad()
+    def __call__(self, y):
+        self.m.reset_states(); return self.m.audio_forward(torch.tensor(y).unsqueeze(0), sr=SR).squeeze(0).numpy()
+
+
+def denoise(y):
+    """DeepFilterNet 3 (official binary; works at 48 kHz)."""
+    with tempfile.TemporaryDirectory() as d:
+        sf.write(f"{d}/a.wav", librosa.resample(y, orig_sr=SR, target_sr=48000), 48000, subtype="PCM_16")
+        subprocess.run([str(M / "deep-filter"), "-D", "-o", f"{d}/o", f"{d}/a.wav"], check=True, capture_output=True)
+        z, sr = sf.read(f"{d}/o/a.wav", dtype="float32")
+    z = librosa.resample(z, orig_sr=sr, target_sr=SR)
+    return np.pad(z, (0, max(0, len(y) - len(z))))[: len(y)]

@@ -1,0 +1,35 @@
+{
+ "id": "kn_2",
+ "lang": "kn",
+ "title": "ಶುಗರ್ ಫಾಲೋ-ಅಪ್",
+ "title_en": "Diabetes follow-up, with silences and noise",
+ "setting": "Two people. An older woman with diabetes sees her doctor. There are three silent gaps with a fan, a phone or a cough. Tests: does the system write anything when nobody is speaking?",
+ "roles": {"D": {"en": "Doctor", "local": "ಡಾಕ್ಟರ್"}, "P": {"en": "Patient", "local": "ರೋಗಿ"}},
+ "lines": [
+  {"who": "D", "text": "ಬನ್ನಿ ಅಮ್ಮ, ಕೂತ್ಕೊಳ್ಳಿ. ಹೋದ ಸಲಕ್ಕಿಂತ ಈಗ ಆರೋಗ್ಯ ಹೇಗಿದೆ?"},
+  {"who": "P", "text": "ಪರವಾಗಿಲ್ಲ ಡಾಕ್ಟ್ರೇ, ಆದ್ರೆ ಕಾಲಲ್ಲಿ ಜುಮ್ ಅನ್ನುತ್ತೆ, ಅದ್ರಲ್ಲೂ ರಾತ್ರಿ ಹೊತ್ತು."},
+  {"who": "D", "text": "ಶುಗರ್ ರಿಪೋರ್ಟ್ ತಂದಿದ್ದೀರಾ?"},
+  {"who": "P", "text": "ಹಾ, ಇಲ್ಲಿದೆ. ಖಾಲಿ ಹೊಟ್ಟೇಲಿ ನೂರಾ ಎಂಬತ್ತು ಬಂದಿತ್ತು."},
+  {"action": "About eight seconds of silence while the doctor reads the report. Switch a fan on or tap the table. Nobody speaks."},
+  {"who": "D", "text": "ಇದು ತುಂಬಾ ಜಾಸ್ತಿ. ಮೆಟ್‌ಫಾರ್ಮಿನ್ ದಿನಾ ತಗೊಳ್ತಿದ್ದೀರಾ?"},
+  {"who": "P", "text": "ಬೆಳಿಗ್ಗೆದು ತಗೊಳ್ತೀನಿ, ರಾತ್ರಿದು ಒಮ್ಮೊಮ್ಮೆ ಮರೆತು ಹೋಗುತ್ತೆ."},
+  {"who": "D", "text": "ರಾತ್ರಿದೂ ತುಂಬಾ ಮುಖ್ಯ. ಫೋನಲ್ಲಿ ಅಲಾರ್ಮ್ ಇಟ್ಕೊಳ್ಳಿ."},
+  {"action": "A phone rings or beeps for a few seconds. Let it ring. Nobody speaks."},
+  {"who": "P", "text": "ಸಿಹಿ ತಿನ್ನೋದು ಬಹುತೇಕ ಬಿಟ್ಟಿದ್ದೀನಿ, ಕಾಫಿಗೆ ಮಾತ್ರ ಸ್ವಲ್ಪ ಸಕ್ಕರೆ ಹಾಕ್ಕೊಳ್ತೀನಿ."},
+  {"who": "D", "text": "ಕಾಫಿ ಸಕ್ಕರೆ ಇಲ್ಲದೆ ಕುಡೀರಿ. ದಿನಾ ಅರ್ಧ ಗಂಟೆ ನಡೀಬೇಕು."},
+  {"who": "P", "text": "ಮಂಡಿ ನೋವಿದೆ, ಜಾಸ್ತಿ ನಡೆಯೋಕೆ ಆಗಲ್ಲ."},
+  {"who": "D", "text": "ಹಾಗಾದ್ರೆ ನಿಧಾನವಾಗಿ ಹತ್ತತ್ತು ನಿಮಿಷ, ದಿನಕ್ಕೆ ಮೂರು ಸಲ. ಕಾಲು ಒಂದ್ಸಲ ಪರೀಕ್ಷೆ ಮಾಡ್ತೀನಿ."},
+  {"action": "About ten seconds of silence. One cough is fine. Nobody speaks."},
+  {"who": "D", "text": "ಕಾಲಲ್ಲಿ ಸ್ವಲ್ಪ ಮರಗಟ್ಟಿದ ಹಾಗಿದೆ. ವಿಟಮಿನ್ ಬಿ ಹನ್ನೆರಡು ಮಾತ್ರೆ ಕೂಡ ಬರೆಯುತ್ತೀನಿ."},
+  {"who": "P", "text": "ಸರಿ. ಮುಂದೆ ಯಾವಾಗ ಬರಬೇಕು?"},
+  {"who": "D", "text": "ಮೂರು ತಿಂಗಳು ಬಿಟ್ಟು, ಎಚ್ ಬಿ ಎ ಒನ್ ಸಿ ಪರೀಕ್ಷೆ ಮಾಡಿಸ್ಕೊಂಡು ಬನ್ನಿ."},
+  {"who": "P", "text": "ಸರಿ ಡಾಕ್ಟ್ರೇ, ಧನ್ಯವಾದ."}
+ ],
+ "facts": [
+  {"what": "Patient: tingling in the feet at night", "who": "P", "keys": ["ಜುಮ್"]},
+  {"what": "Patient: fasting sugar was 180", "who": "P", "keys": ["ಎಂಬತ್ತು"]},
+  {"what": "Patient: sometimes forgets the night tablet", "who": "P", "keys": ["ಮರೆತು"]},
+  {"what": "Doctor: adds vitamin B12", "who": "D", "keys": ["ವಿಟಮಿನ್"]},
+  {"what": "Doctor: come back in three months with HbA1c", "who": "D", "keys": ["ತಿಂಗಳು"]}
+ ]
+}

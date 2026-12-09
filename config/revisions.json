@@ -1,0 +1,13 @@
+{
+ "dataset:FluidInference/musan": "3edcfdf89b56dbe6a395ff29f9c29489e03d1321",
+ "dataset:ekacare/eka-medical-asr-evaluation-dataset": "433e66037c8aebb8f396b938624a5ab6afc4ca36",
+ "dataset:humyn-labs/Indic-High-Fidelity-MultiSpeaker-ASR": "2e4879d569bd57f675c227a41fecf4a2e56f467c",
+ "dataset:sarvamai/indic-diarbench": "92877bad8aab6e598167d91c6ee02aa8ca6ede09",
+ "model:aadel4/omniASR-CTC-1B-v2": "966cb4b90c2322ebe0f344ebb5da4ed938fde7b2",
+ "model:ekacare/parrotlet-a-2.5-pro": "520dad753507b5480cccb3d5f6709c05fc5b2485",
+ "model:nvidia/diar_streaming_sortformer_4spk-v2": "84edd514b8ef68004c10086918cd62f2148cbd59",
+ "model:nvidia/speakerverification_en_titanet_large": "0dc382f40121a5fbd34db10a2bb04d826c2be6a8",
+ "model:openai/whisper-large-v3": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+ "model:vasista22/whisper-hindi-medium": "d53532a4dc1d0d89e484ed8f7acfb2228a7d3785",
+ "model:vasista22/whisper-kannada-medium": "e0a37d3127f1f3d66280b3013ee04f84d5901ec4"
+}

@@ -1,0 +1,22 @@
+# Large or rebuildable: fetched by scripts/01_download.py, built by 02/03, or produced by the models
+data/
+models/
+cache/
+demo/
+.venv/
+.uv-cache/
+logs/*
+!logs/.gitkeep
+
+# The team's separate repository (kuleen7/CM_PROJECT) lives here as its own git checkout
+CM_PROJECT/
+
+# Role-play recordings and their transcripts contain real voices: never commit them. The scripts are kept.
+roleplay/*
+!roleplay/scripts/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.part
