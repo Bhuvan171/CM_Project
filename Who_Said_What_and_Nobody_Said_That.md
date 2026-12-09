@@ -382,7 +382,7 @@ ClinicMix, Parrotlet, no guard. Tested with DeepFilterNet 3 only.
 
 ```bash
 GPU=0 ./run_all.sh            # set-up, downloads, test data, all models, tuning, scoring, report
-python -m whosaid.cli visit.wav --lang kn --out visit     # one recording -> visit.json + visit.txt
+python -m whosaid.cli visit.mp3 --lang kn --out visit     # one recording -> visit.md + visit.json
 python -m pytest              # scorer and guard tests
 ```
 

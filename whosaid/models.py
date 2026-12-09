@@ -24,7 +24,7 @@ def run_batches(clips, bs, fn):
     while q:
         b = q.pop(0); oom = False
         try:
-            for i, t in zip(b, fn([clips[i] for i in b])): out[i] = t.strip()
+            for i, t in zip(b, fn([clips[i] for i in b])): out[i] = t.strip() if isinstance(t, str) else t
         except torch.OutOfMemoryError: oom = True
         torch.cuda.empty_cache()
         if not oom: waits = 0; continue
@@ -41,12 +41,18 @@ class Parrotlet:
 
     Every clip is padded to 30 s by the feature extractor, so all prompts have equal length.
     Clips over 30 s would be cut silently by the model; we refuse them instead.
+
+    acd > 0 turns on audio-contrastive decoding (ours, see _batch_acd); acd = 0 is the authors' decoding, unchanged.
+    check = tau turns on the grounding check (ours): a clip's text is dropped if the audio barely raised its probability
+    over silent audio (see _batch_acd); dropped texts are kept in self.dropped for the audit log.
     """
     name = "parrotlet"
 
-    def __init__(self, bs=8):
+    def __init__(self, bs=8, acd=0.0, beta=0.1, check=None):
         from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer, WhisperFeatureExtractor
-        p = M / "parrotlet"; self.bs = bs
+        p = M / "parrotlet"; self.bs = bs if not acd else max(1, bs // 2); self.acd, self.beta = acd, beta
+        if acd: self.name = "parrotlet_acd"
+        self.check, self.dropped = check, []
         torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True   # 2.7x faster, same text on 178 of 179 test clips
         self.fe = WhisperFeatureExtractor.from_pretrained(p / "encoder")
         # full precision, as in the authors' loader: half precision changed outputs on no-speech clips
@@ -72,19 +78,70 @@ class Parrotlet:
         with torch.no_grad(): self.pre, self.post = (e(torch.tensor([x], device=DEV)) for x in (ids[:a], ids[a + 1:]))
 
     @torch.no_grad()
-    def _batch(self, cl):
+    def _embed(self, cl):
+        """Prompt + audio as decoder input embeddings."""
         assert all(len(c) <= 30 * SR for c in cl)
         f = self.fe(cl, sampling_rate=SR, return_tensors="pt").input_features.to(DEV, torch.float32)
         h = self.enc(f).last_hidden_state; B, T, C = h.shape
         h = h[:, : T // self.k * self.k].reshape(B, T // self.k, C * self.k)
         h = self.l2(torch.relu(self.l1(h)))
-        x = torch.cat([self.pre.expand(B, -1, -1), h, self.post.expand(B, -1, -1)], 1)
+        return torch.cat([self.pre.expand(B, -1, -1), h, self.post.expand(B, -1, -1)], 1)
+
+    @torch.no_grad()
+    def _batch(self, cl):
+        x = self._embed(cl)
         g = self.dec.generate(inputs_embeds=x, attention_mask=torch.ones(x.shape[:2], dtype=torch.long, device=DEV),
                               max_new_tokens=256 if len(cl[0]) <= 15 * SR else 440, do_sample=False,
                               repetition_penalty=1.2, pad_token_id=self.tok.pad_token_id, eos_token_id=self.tok.eos_token_id)
         return self.tok.batch_decode(g, skip_special_tokens=True)
 
-    def __call__(self, clips, lang): return run_batches(clips, self.bs, self._batch)
+    @torch.no_grad()
+    def _batch_acd(self, cl, acd=None, scores=False):
+        """Audio-contrastive decoding. Greedy, like _batch, but each next token is chosen by
+
+            (1 + a) * log p(token | audio)  -  a * log p(token | silence)
+
+        among tokens with p(token | audio) >= beta * max p(token | audio). Both branches see the same prompt and the same
+        text written so far; only the audio differs. A token the decoder would write just as readily with silence in place
+        of the audio comes from its language prior (here a medical model, MedGemma), not from what was said, and loses.
+        The plausibility cut keeps it from picking tokens the audio does not support at all. Every clip is padded to 30 s,
+        so the silent branch has exactly as many audio positions as the real one.
+        a = 0 is plain greedy decoding with the same repetition penalty, i.e. the same text as _batch.
+
+        scores=True also returns each clip's grounding: the mean over the tokens written (end token included) of
+        log p(token | audio) - log p(token | silence), before the repetition penalty. Real speech scores ~3.7 on tuning
+        data; Parrotlet's prescriptions written over silence score 0.2-0.3 (the audio contributed almost nothing).
+        """
+        a = self.acd if acd is None else acd
+        if not hasattr(self, "_null"): self._null = self._embed([np.zeros(SR, np.float32)])
+        B = len(cl); x = self._embed(cl); X = torch.cat([x, self._null.expand(B, -1, -1)])
+        mask = torch.ones(X.shape[:2], dtype=torch.long, device=DEV); e = self.dec.get_input_embeddings()
+        out = self.dec(inputs_embeds=X, attention_mask=mask, use_cache=True); kv = out.past_key_values
+        eos, pad, cut = self.tok.eos_token_id, self.tok.pad_token_id, float(np.log(self.beta))
+        gen = torch.empty(B, 0, dtype=torch.long, device=DEV); done = torch.zeros(B, dtype=torch.bool, device=DEV)
+        gs = torch.zeros(B, device=DEV); gn = torch.zeros(B, device=DEV)
+        for _ in range(256 if len(cl[0]) <= 15 * SR else 440):
+            lg = out.logits[:, -1].float(); raw = lg.log_softmax(-1)
+            if gen.shape[1]:          # repetition penalty 1.2 on tokens already written, as in transformers
+                g2 = gen.repeat(2, 1); s = lg.gather(1, g2); lg = lg.scatter(1, g2, torch.where(s < 0, s * 1.2, s / 1.2))
+            lr, ln = lg[:B].log_softmax(-1), lg[B:].log_softmax(-1)
+            sc = ((1 + a) * lr - a * ln).masked_fill(lr < lr.max(-1, keepdim=True).values + cut, float("-inf"))
+            nxt = torch.where(done, torch.full_like(done, pad, dtype=torch.long), sc.argmax(-1))
+            live = (~done).float(); gn += live
+            gs += live * (raw[:B].gather(1, nxt[:, None])[:, 0] - raw[B:].gather(1, nxt[:, None])[:, 0])
+            gen = torch.cat([gen, nxt[:, None]], 1); done |= nxt == eos
+            if done.all(): break
+            mask = torch.cat([mask, torch.ones(2 * B, 1, dtype=torch.long, device=DEV)], 1)
+            out = self.dec(inputs_embeds=e(nxt.repeat(2))[:, None], attention_mask=mask, past_key_values=kv, use_cache=True); kv = out.past_key_values
+        txt = self.tok.batch_decode(gen, skip_special_tokens=True)
+        return list(zip(txt, (gs / gn.clamp(min=1)).tolist())) if scores else txt
+
+    def __call__(self, clips, lang):
+        if self.check is None: return run_batches(clips, self.bs, self._batch_acd if self.acd else self._batch)
+        res = run_batches(clips, self.bs, lambda c: self._batch_acd(c, scores=True)); self.dropped = []
+        for i, (t, g) in enumerate(res):
+            if g < self.check and t.strip(): self.dropped.append(dict(clip=i, text=t.strip(), grounding=round(g, 2)))
+        return [t.strip() if g >= self.check else "" for t, g in res]
 
 
 class Whisper:

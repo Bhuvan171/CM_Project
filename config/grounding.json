@@ -1,0 +1,6 @@
+{
+ "tau": 1.492,
+ "rule": "drop a clip's text if mean per-token log p(audio) - log p(silence) < tau",
+ "chosen_on": "tuning data only: 150 no-speech dev clips, DiarBench dev turns, 40 Eka clips (logs/grounding_diag.json)",
+ "target": "at most 1% of real-speech tuning clips dropped"
+}

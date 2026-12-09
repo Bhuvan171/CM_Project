@@ -23,7 +23,12 @@ MODELS = {
     # IISc Whisper-medium fine-tunes (Apache 2.0): starting points for our own fine-tuning (scripts/09_finetune.py)
     "iisc_kn": ("vasista22/whisper-kannada-medium", ["*.json", "*.txt", "*.bin"]),
     "iisc_hi": ("vasista22/whisper-hindi-medium", ["*.json", "*.txt", "*.bin"]),
+    # Hindi/Kannada -> English, only for the optional reading-aid column (whosaid.cli --english). CC BY-NC 4.0, no login
+    "nllb": ("facebook/nllb-200-distilled-1.3B", ["*.json", "*.model", "pytorch_model.bin"]),
+    # Better Indic -> English for the same column. MIT licence, but gated: needs `hf auth login` and accepting its terms
+    "indictrans": ("ai4bharat/indictrans2-indic-en-1B", ["*.json", "*.py", "model.SRC", "model.TGT", "model.safetensors"]),
 }
+LOGIN = {"ai4bharat/indictrans2-indic-en-1B"}   # the only download that needs a Hugging Face login
 DATASETS = {
     "diarbench": ("sarvamai/indic-diarbench", ["Hindi/*", "Kannada/*", "README.md"]),
     "eka": ("ekacare/eka-medical-asr-evaluation-dataset", ["hi/*", "README.md"]),
@@ -45,7 +50,7 @@ def hf(name, repo, pats, kind, base):
     for k in range(12):      # anonymous access is rate limited; wait and resume rather than give up
         try:
             snapshot_download(repo, repo_type=kind, revision=revs[key], allow_patterns=pats,
-                              local_dir=out, token=False, max_workers=2)
+                              local_dir=out, token=None if repo in LOGIN else False, max_workers=2)
             break
         except Exception as e:
             if k == 11 or "429" not in str(e): raise
@@ -158,7 +163,7 @@ if __name__ == "__main__":
     only = sys.argv[1:]
     fails = []
     jobs = [(f"m:{k}", lambda k=k, v=v: hf(k, *v, "model", M)) for k, v in MODELS.items()]
-    order = ["omni_ctc", "sortformer", "titanet", "whisper", "parrotlet", "iisc_kn", "iisc_hi"]
+    order = ["omni_ctc", "sortformer", "titanet", "whisper", "parrotlet", "iisc_kn", "iisc_hi", "nllb", "indictrans"]
     jobs.sort(key=lambda j: order.index(j[0][2:]))
     jobs = [(f"d:{k}", lambda k=k, v=v: hf(k, *v, "dataset", D)) for k, v in DATASETS.items()] + \
            [("speech", speech), ("esc50", esc50), ("deepfilter", deepfilter)] + jobs
