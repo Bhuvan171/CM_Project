@@ -397,6 +397,7 @@ Use `.venv/bin/python` for the last two commands. Every stage can be resumed. Mo
 | `scripts/` | Numbered steps from download to report |
 | `config/frozen.json` | Thresholds fixed before testing |
 | `results/` | Every number, as CSV and JSON |
+| `slides/` | The end-semester deck, [`slides/whosaid_slides.pdf`](slides/whosaid_slides.pdf), and its sources (see [`slides/README.md`](slides/README.md)) |
 
 ---
 
