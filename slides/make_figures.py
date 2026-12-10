@@ -367,6 +367,52 @@ def fig_grounding():
     save(fig, "fig_grounding")
 
 
+# ---------------------------------------------------------------------------
+# 9. Reverse check on the no-speech test clips, by sound (scripts/15_reverse_check.py).
+# ---------------------------------------------------------------------------
+def fig_reverse():
+    sys.path.insert(0, str(ROOT))
+    from whosaid.data import load_items
+    from whosaid.normalize import normalize
+    rv = json.loads((ROOT / "config" / "grounding_reverse.json").read_text())
+    out = json.loads((ROOT / "results" / "acd" / "nospeech.a0.json").read_text("utf8"))
+    rev = json.loads((ROOT / "results" / "acd" / "nospeech.rev.json").read_text())
+    its = [i for i in load_items("nospeech") if i["split"] == "test"]
+    nw = lambda o, lang: len(normalize(re.sub(r"<[^>]*>|\[[^\]]*\]", " ", o["text"]), lang).split())
+    rules = {"Parrotlet": lambda o, r, l: True,
+             "+ silence check": lambda o, r, l: o["g"] >= TAU,
+             "+ reverse check (new)": lambda o, r, l: o["g"] >= TAU and (r is None or nw(o, l) < rv["min_words"] or r >= rv["tau_rev"])}
+    fig, ax = plt.subplots(figsize=(5.4 * CM, 3.2 * CM))
+    y = np.arange(len(rules))[::-1]
+    parts = [("silence", ORANGE, "silence"), ("cough", TEAL, "cough"), ("other", GREY, "other sounds")]
+    for yi, (name, keep) in zip(y, rules.items()):
+        c = {"silence": 0, "cough": 0, "other": 0}
+        for it in its:
+            o, r = out[it["id"]][0], rev[it["id"]][0]
+            if nw(o, it["lang"]) and keep(o, r, it["lang"]):
+                c[it["cond"] if it["cond"] in c else "other"] += 1
+        left = 0
+        for key, col, _ in parts:
+            w = c[key]
+            if w:
+                ax.barh(yi, w - 0.4, left=left + 0.2, height=0.6, color=col, edgecolor="none")
+                if w >= 3:
+                    ax.text(left + w / 2, yi, str(w), ha="center", va="center", fontsize=6.5, color="white", weight="bold")
+            left += w
+        ax.text(left + 1, yi, f"{left} / 150", va="center", fontsize=7, color=INK, weight="bold" if "reverse" in name else "normal")
+    ax.set_yticks(y)
+    ax.set_yticklabels(list(rules), fontsize=7)
+    ax.set_xlim(0, 42)
+    ax.set_xticks([0, 10, 20, 30, 40])
+    ax.set_xlabel("no-speech test clips with words", fontsize=6.5)
+    tidy(ax)
+    for i, (_, col, lab) in enumerate(parts):
+        ax.scatter([1 + i * 11], [len(rules) - 0.25], marker="s", s=14, color=col, clip_on=False)
+        ax.text(2.2 + i * 11, len(rules) - 0.25, lab, va="center", fontsize=6.3, color=INK2)
+    ax.set_ylim(-0.5, len(rules) - 0.05)
+    save(fig, "fig_reverse")
+
+
 if __name__ == "__main__":
-    for f in (fig_data, fig_silence, fig_owner, fig_tcpwer, fig_unsure, fig_cleaning, fig_check, fig_grounding):
+    for f in (fig_data, fig_silence, fig_owner, fig_tcpwer, fig_unsure, fig_cleaning, fig_check, fig_grounding, fig_reverse):
         f()

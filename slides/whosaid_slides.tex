@@ -294,9 +294,9 @@
       invented words by at least half and loses at most 1 point of real
       words.}{Both conditions, per recogniser.}{Fixed before testing.}
     \hypcard[wsTeal]{H3 \textperiodcentered{} Grounding check}{Text the audio
-      did not cause is almost as likely with silent audio, so comparing the two
-      exposes it.}{Fewer clips with invented text; real words unchanged on
-      test (95\% interval).}{Added after seeing test outputs; threshold from tuning
+      did not cause is almost as likely with silent audio, or with the same audio
+      played backwards, so comparing exposes it.}{Fewer clips with invented text; real words unchanged on
+      test (95\% interval).}{Added after seeing test outputs; thresholds from tuning
       data only.}
   \end{tcbraster}
 
@@ -616,6 +616,48 @@
 
 \end{frame}
 
+\begin{frame}{New: the reverse check}{Catching what a cough makes the model write}
+
+  \centering
+  \begin{tikzpicture}[wsfig]
+    \node[wsbox, text width=1.7cm, minimum height=1.1cm] (clip) at (0,0)
+      {\textbf{Audio clip}\\[1pt]a cough; nobody speaks};
+    \node[wsbox, text width=1.7cm, minimum height=1.1cm] (pt) at (2.5,0)
+      {\textbf{Parrotlet}\\[1pt]writes text};
+    \node[wsbad, text width=4.6cm, minimum height=1.1cm,
+          font=\fontsize{6.8}{8.2}\selectfont\itshape] (txt) at (6.75,0)
+      {``I have a pain in my back''};
+    \draw[wsarr] (clip) -- (pt);
+    \draw[wsarr] (pt) -- (txt);
+
+    \node[wsnote, anchor=south west] at (-0.95,-1.3)
+      {\textbf{The check:} score the same text with the audio, and with the same audio played backwards};
+    \node[wsbox, text width=2.5cm, minimum height=1.0cm] (ra) at (0.35,-1.95)
+      {\textbf{how likely is this text}\\given the real audio?};
+    \node at (2.0,-1.95) {\large $-$};
+    \node[wsbox, text width=2.5cm, minimum height=1.0cm] (rs) at (3.65,-1.95)
+      {\textbf{how likely is it}\\given the audio reversed?};
+    \node at (5.3,-1.95) {\large $=$};
+    \node[wskey, text width=2.0cm, minimum height=1.0cm] (g) at (6.75,-1.95)
+      {\textbf{reverse score}\\averaged over the text};
+    \node[wsbox, text width=2.1cm, minimum height=1.0cm] (d) at (9.65,-1.95)
+      {\textbf{5+ words, below 1.51:}\\drop it and log the reason};
+    \draw[wsarr] (g) -- (d);
+    \node[wslab, anchor=north, text width=2.4cm] at (6.75,-2.55)
+      {this text: $-0.08$\\real sentences: median 3.5};
+    \node[wslab, anchor=north, text width=2.4cm] at (9.65,-2.55)
+      {set on tuning data:\\$\leq$1\% of real turns dropped};
+  \end{tikzpicture}
+
+  \vspace{0.5em}
+  {\small\raggedright
+  \acb{Played backwards, a cough is still a cough, but speech has no words left.} A
+  sentence just as likely from the reversed clip came from the sound, not from anyone
+  speaking. Short replies like ``haan'' survive reversal, so only lines of five or more
+  words are judged.\par}
+
+\end{frame}
+
 \begin{frame}{Scoring}{Every word gets one label}
 
   \centering
@@ -843,11 +885,51 @@
   \vspace{0.4em}
   {\small\raggedright
   \acb{Prescriptions over silence score 0.2--0.4 and are dropped.} The cough itself
-  lifts the symptom sentences to 1.8--2.8, so they stay; the guard's voice detector
-  and second listener remove or flag those.\par}
+  lifts the symptom sentences to 1.8--2.8, so the silence check keeps them. The
+  reverse check, next, catches most of those.\par}
 
   \aside{On test, 4\% of real turns fell below 1.49 (the tuning target was 1\%):
   mostly \code{<unintelligible>} tags, ``Thank you'' and ``Okay''.}
+
+\end{frame}
+
+\begin{frame}{The reverse check}{Cough-triggered symptoms: 16 $\rightarrow$ 3 of 25 clips}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \vspace{0pt}
+      \includegraphics[width=\linewidth]{figures/fig_reverse.pdf}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \vspace{0pt}
+      {\small\acb{Cost on real speech (both checks)}\par}
+      \vspace{0.4em}
+      {\footnotesize\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}
+                        >{\raggedright\arraybackslash}p{1.7cm}
+                        >{\raggedright\arraybackslash}p{1.6cm}@{}}
+        \toprule
+        & \colhead{real words kept \%} & \colhead{error rate} \\
+        \midrule
+        \textbf{Hindi talk} & 70.7 $\rightarrow$ 70.3 & 33.7 $\rightarrow$ 33.8 \\
+        \textbf{Kannada talk} & 41.2 $\rightarrow$ 40.9 & 64.8 $\rightarrow$ 64.7 \\
+        \textbf{Eka medical} & 88.1 $\rightarrow$ 87.9 & 14.3 $\rightarrow$ 14.5 \\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{0.6em}
+      {\small\raggedright
+      \acb{All 4 prescriptions and 13 of 16 cough symptoms removed.} The price:
+      0.2--0.4 points of real words; the error rate barely moves.\par
+      \vspace{0.4em}
+      Still written: ``Okay.'' over silence (8 clips; one word, too short to judge)
+      and 3 cough sentences.\par}
+    \end{column}
+  \end{columns}
+
+  \aside{Thresholds fixed on tuning data before any test clip was scored. Real words
+  kept, change (95\% interval): Hindi $-0.4$ ($-0.6$ to $-0.0$), Kannada $-0.3$
+  ($-0.5$ to $-0.1$), Eka $-0.2$ ($-0.5$ to $+0.0$). The reverse check alone drops
+  1.4\% of real lines (tuning target 1\%).}
 
 \end{frame}
 
@@ -864,8 +946,9 @@
       recognisers; no-speech clips and ClinicMix silences}
     \stattile{$\approx$\,$-$50\%}{confident wrong-owner words (3.7\% $\rightarrow$
       1.8\% on real conversations)}{cost: 21--49\% of words marked unsure}
-    \stattile{4 $\rightarrow$ 0}{invented prescriptions, with the new grounding
-      check}{no measurable loss of real speech}
+    \stattile{32 $\rightarrow$ 11}{no-speech clips with invented words, after our
+      two new checks}{all 4 prescriptions and 13 of 16 cough symptoms gone; real words
+      $-0.2$ to $-0.4$ points}
   \end{tcbraster}
 
   \vspace{0.7em}
@@ -886,7 +969,8 @@
       \srcline{We measure transcripts, not notes or patient outcomes.}
       \srcline{Too many words are marked unsure.}
       \srcline{No open Kannada medical conversation data.}
-      \srcline{Cough-triggered symptoms pass the new check.}
+      \srcline{3 of 25 cough clips still get invented text; the checks cost 0.2--0.4
+        points of real words.}
       \srcline{Parrotlet's licence restricts some uses.}\par}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -915,7 +999,7 @@
 python -m whosaid.cli visit.webm --lang kn \
     --out visit
 
-# + grounding check, + English column
+# + grounding checks, + English column
 python -m whosaid.cli visit.mp3 --lang hi \
     --check --english --out visit
 \end{lstlisting}
@@ -929,7 +1013,10 @@ python -m whosaid.cli visit.mp3 --lang hi \
       {\footnotesize\itshape ``Patient is having fever, cough and cold. I am
       prescribing Dolo 650, Crocin 625''\par}
       {\footnotesize the audio barely raised the probability of this text over
-      silence ($g = 0.33 < 1.49$)\par}}
+      silence ($g = 0.33 < 1.49$)\par}
+      {\footnotesize\itshape ``I have a pain in my back'' \upshape(over a cough)\par}
+      {\footnotesize about as likely from the same audio played backwards
+      ($-0.08 < 1.51$)\par}}
     \end{column}
   \end{columns}
 

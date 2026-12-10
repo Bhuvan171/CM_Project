@@ -321,9 +321,9 @@ table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
         <p class="pass"><b>Pass mark:</b> both conditions, per recogniser.</p>
         <p class="stat">Fixed before testing.</p></div></div>
       <div class="hyp te"><div class="ht">H3 &middot; Grounding check</div><div class="hb">
-        <p>Text the audio did not cause is almost as likely with silent audio, so comparing the two exposes it.</p>
+        <p>Text the audio did not cause is almost as likely with silent audio, or with the same audio played backwards, so comparing exposes it.</p>
         <p class="pass"><b>Pass mark:</b> fewer clips with invented text; real words unchanged on test (95% interval).</p>
-        <p class="stat">Added after seeing test outputs; threshold from tuning data only.</p></div></div>
+        <p class="stat">Added after seeing test outputs; thresholds from tuning data only.</p></div></div>
     </div>
   </div>
   <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
@@ -573,6 +573,37 @@ table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
 </section>
 
 <section class="slide">
+  <header class="band"><h2>New: the reverse check</h2><p>Catching what a cough makes the model write</p></header>
+  <div class="main">
+    <div class="dg" data-z="1.2" style="width:118mm;font-size:6.8pt">
+      <div class="chain" style="justify-content:flex-start">
+        <div class="box" style="width:19.1mm;height:11mm"><b>Audio clip</b>a cough; nobody speaks</div>
+        <div class="arr"></div>
+        <div class="box" style="width:19.1mm;height:11mm"><b>Parrotlet</b>writes text</div>
+        <div class="arr"></div>
+        <div class="box bad" style="width:48.1mm;height:11mm;font-style:italic">&ldquo;I have a pain in my back&rdquo;</div>
+      </div>
+      <p class="note" style="margin:3mm 0 1.3mm"><b>The check:</b> score the same text with the audio, and with the same audio played backwards</p>
+      <div class="chain" style="justify-content:flex-start;align-items:flex-start">
+        <div class="box" style="width:27.1mm;height:12.5mm"><b>how likely is this text</b>given the real audio?</div>
+        <div class="op" style="height:12.5mm;line-height:12.5mm">&minus;</div>
+        <div class="box" style="width:27.1mm;height:12.5mm"><b>how likely is it</b>given the audio reversed?</div>
+        <div class="op" style="height:12.5mm;line-height:12.5mm">=</div>
+        <div style="width:24mm"><div class="box key" style="height:12.5mm"><b>reverse score</b>averaged over the text</div>
+          <p class="lab" style="margin-top:.8mm">this text: &minus;0.08<br>real sentences: median 3.5</p></div>
+        <div class="arr" style="height:12.5mm"></div>
+        <div style="width:25mm"><div class="box" style="height:12.5mm"><b>5+ words and below 1.51:</b>drop it and log the reason</div>
+          <p class="lab" style="margin-top:.8mm">set on tuning data:<br>&le;1% of real turns dropped</p></div>
+      </div>
+    </div>
+    <p class="lead"><span class="acb">Played backwards, a cough is still a cough, but speech has no words left.</span> A sentence
+      just as likely from the reversed clip came from the sound, not from anyone speaking. Short replies like &ldquo;haan&rdquo;
+      survive reversal, so only lines of five or more words are judged.</p>
+  </div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
   <header class="band"><h2>Scoring</h2><p>Every word gets one label</p></header>
   <div class="main">
     <div class="dg" data-z="1.12" style="width:126mm;height:26mm">
@@ -738,10 +769,36 @@ table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
   <div class="main">
     <div class="center"><img style="width:128mm" src="figures/fig_grounding.svg" alt="Grounding scores of real speech and of text written over silence or a cough"></div>
     <p class="lead" style="margin-top:2mm"><span class="acb">Prescriptions over silence score 0.2&ndash;0.4 and are dropped.</span>
-      The cough itself lifts the symptom sentences to 1.8&ndash;2.8, so they stay; the guard's voice detector and second
-      listener remove or flag those.</p>
+      The cough itself lifts the symptom sentences to 1.8&ndash;2.8, so the silence check keeps them. The reverse check,
+      next, catches most of those.</p>
   </div>
   <div class="aside">On test, 4% of real turns fell below 1.49 (the tuning target was 1%): mostly <span class="code">&lt;unintelligible&gt;</span> tags, &ldquo;Thank you&rdquo; and &ldquo;Okay&rdquo;.</div>
+  <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
+</section>
+
+<section class="slide">
+  <header class="band"><h2>The reverse check</h2><p>Cough-triggered symptoms: 16 &rarr; 3 of 25 clips</p></header>
+  <div class="main">
+    <div class="cols" style="align-items:center">
+      <div style="flex:0 0 49%"><img style="width:100%" src="figures/fig_reverse.svg" alt="No-speech clips with words: Parrotlet, plus silence check, plus reverse check"></div>
+      <div style="flex:1 1 0;font-size:9pt">
+        <p class="acb" style="font-size:10pt">Cost on real speech (both checks)</p>
+        <table class="t" style="margin-top:1.2mm;font-size:8.5pt">
+          <tr><th>set</th><th>real words kept %</th><th>error rate</th></tr>
+          <tr><td><b>Hindi talk</b></td><td style="white-space:nowrap">70.7 &rarr; 70.3</td><td style="white-space:nowrap">33.7 &rarr; 33.8</td></tr>
+          <tr><td><b>Kannada talk</b></td><td style="white-space:nowrap">41.2 &rarr; 40.9</td><td style="white-space:nowrap">64.8 &rarr; 64.7</td></tr>
+          <tr><td><b>Eka medical</b></td><td style="white-space:nowrap">88.1 &rarr; 87.9</td><td style="white-space:nowrap">14.3 &rarr; 14.5</td></tr>
+        </table>
+        <p style="margin-top:2mm"><span class="acb">All 4 prescriptions and 13 of 16 cough symptoms removed.</span> The price:
+          0.2&ndash;0.4 points of real words; the error rate barely moves.</p>
+        <p style="margin-top:1.2mm">Still written: &ldquo;Okay.&rdquo; over silence (8 clips; one word, too short to judge) and 3
+          cough sentences.</p>
+      </div>
+    </div>
+  </div>
+  <div class="aside">Thresholds fixed on tuning data before any test clip was scored. Real words kept, change (95% interval): Hindi
+    &minus;0.4 (&minus;0.6 to &minus;0.0), Kannada &minus;0.3 (&minus;0.5 to &minus;0.1), Eka &minus;0.2 (&minus;0.5 to +0.0). The
+    reverse check alone drops 1.4% of real lines (tuning target 1%).</div>
   <div class="foot"><span>Group 9</span><span>Who Said What</span><span class="pn"></span></div><div class="prog"></div>
 </section>
 
@@ -761,8 +818,8 @@ table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
         <div class="s">both recognisers; no-speech clips and ClinicMix silences</div></div>
       <div class="tile"><div class="n">&asymp;&#8201;&minus;50%</div><div class="d">confident wrong-owner words (3.7% &rarr; 1.8% on real conversations)</div>
         <div class="s">cost: 21&ndash;49% of words marked unsure</div></div>
-      <div class="tile"><div class="n">4 &rarr; 0</div><div class="d">invented prescriptions, with the new grounding check</div>
-        <div class="s">no measurable loss of real speech</div></div>
+      <div class="tile"><div class="n">32 &rarr; 11</div><div class="d">no-speech clips with invented words, after our two new checks</div>
+        <div class="s">all 4 prescriptions and 13 of 16 cough symptoms gone; real words &minus;0.2 to &minus;0.4 points</div></div>
     </div>
     <p class="lead"><span class="acb">None of it needs training.</span> The guard sits between any speech recogniser and any
       note writer, and every removal is logged with its reason.</p>
@@ -779,7 +836,7 @@ table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
         <p class="src">We measure transcripts, not notes or patient outcomes.</p>
         <p class="src">Too many words are marked unsure.</p>
         <p class="src">No open Kannada medical conversation data.</p>
-        <p class="src">Cough-triggered symptoms pass the new check.</p>
+        <p class="src">3 of 25 cough clips still get invented text; the checks cost 0.2&ndash;0.4 points of real words.</p>
         <p class="src">Parrotlet's licence restricts some uses.</p>
       </div>
       <div style="flex:1 1 0">
@@ -803,7 +860,7 @@ table.t td{padding:.9mm 1.4mm .9mm 0;vertical-align:top}
 python -m whosaid.cli visit.webm --lang kn \
     --out visit
 
-# + grounding check, + English column
+# + grounding checks, + English column
 python -m whosaid.cli visit.mp3 --lang hi \
     --check --english --out visit</pre>
       </div>
@@ -812,6 +869,8 @@ python -m whosaid.cli visit.mp3 --lang hi \
         <p style="margin-top:2mm"><span class="acb">Every removal is listed with its reason,</span> for example:</p>
         <p class="fn" style="margin-top:1.5mm"><i>&ldquo;Patient is having fever, cough and cold. I am prescribing Dolo 650, Crocin 625&rdquo;</i></p>
         <p class="fn" style="margin-top:1mm">the audio barely raised the probability of this text over silence (<i>g</i> = 0.33 &lt; 1.49)</p>
+        <p class="fn" style="margin-top:1.5mm"><i>&ldquo;I have a pain in my back&rdquo;</i> (over a cough)</p>
+        <p class="fn" style="margin-top:1mm">about as likely from the same audio played backwards (&minus;0.08 &lt; 1.51)</p>
       </div>
     </div>
   </div>

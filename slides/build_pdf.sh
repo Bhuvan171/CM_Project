@@ -17,4 +17,5 @@ echo "overflow check: ${report:-no report}"
 
 # 2. the PDF
 "$CHROME" "${FLAGS[@]}" --no-pdf-header-footer --print-to-pdf="$PWD/whosaid_slides.pdf" "$URL" 2>/dev/null
-echo "wrote $PWD/whosaid_slides.pdf"
+cp whosaid_slides.pdf ../Group09_Final_Project_Presentation.pdf    # the copy at the top of the repo
+echo "wrote $PWD/whosaid_slides.pdf (and ../Group09_Final_Project_Presentation.pdf)"
