@@ -25,10 +25,14 @@ def transcribe(y, lang, asr="parrotlet", guard=True, with_roles=True, acd=0.0, e
     m = M.Titanet(); E = m([y[int(t["start"] * SR): int(min(t["end"], t["start"] + 10) * SR)] for t in tt]) if tt else None; del m; free()
     m = M.OmniCTC(); lp = m.logprobs(y, lang); del m; free()
     s = M.Silero(); vr = s(y); vc = s(M.denoise(y)) if guard and fz["params"]["vad_src"] != "raw" else None
-    m = M.WhisperFT(ROOT / "models" / asr, lang) if asr.startswith("iisc_") else M.Parrotlet(acd=acd, check=json.loads((ROOT / "config" / "grounding.json").read_text())["tau"] if check else None) if asr == "parrotlet" else M.Whisper()
+    rv = ROOT / "config" / "grounding_reverse.json"
+    rv = json.loads(rv.read_text()) if check and rv.exists() else None
+    m = M.WhisperFT(ROOT / "models" / asr, lang) if asr.startswith("iisc_") else M.Parrotlet(
+        acd=acd, check=json.loads((ROOT / "config" / "grounding.json").read_text())["tau"] if check else None,
+        check_rev=(rv["tau_rev"], rv["min_words"]) if rv else None) if asr == "parrotlet" else M.Whisper()
     cl = [y[int(max(0, t["start"] - .1) * SR): int((t["end"] + .1) * SR)] for t in tt]
     tx = m([c if len(c) > 1600 else np.pad(c, (0, 1600)) for c in cl], lang) if cl else []
-    pre = [dict(action="remove", reason=f"the audio barely raised the probability of this text over silence (grounding {d['grounding']} < {m.check})",
+    pre = [dict(action="remove", reason=d["reason"],
                 speaker=tt[d["clip"]]["speaker"], start=round(tt[d["clip"]]["start"], 2), end=round(tt[d["clip"]]["end"], 2), text=d["text"])
            for d in getattr(m, "dropped", [])]
     del m; free()
@@ -51,7 +55,7 @@ def transcribe(y, lang, asr="parrotlet", guard=True, with_roles=True, acd=0.0, e
         m = Translator()
         for l, t in zip(lines, m([l["text"] for l in lines], lang)): l["english"] = t
         del m; free()
-    return dict(language=lang, recogniser=asr + (f" + contrastive decoding (a={acd})" if acd else "") + (" + grounding check" if check else ""), guard=guard, duration=round(dur, 2), roles=role, lines=lines, audit_log=log)
+    return dict(language=lang, recogniser=asr + (f" + contrastive decoding (a={acd})" if acd else "") + (" + grounding checks (silence, reverse)" if check else ""), guard=guard, duration=round(dur, 2), roles=role, lines=lines, audit_log=log)
 
 
 def to_markdown(r, name):
@@ -83,7 +87,7 @@ def main():
     a.add_argument("--out"); a.add_argument("--no-guard", action="store_true"); a.add_argument("--no-roles", action="store_true")
     a.add_argument("--acd", type=float, default=0.0, help="Parrotlet only, experiment, NOT recommended: audio-contrastive decoding strength (0 = off). "
                    "On test data it raised no-speech inventions from 32 to 55 of 150 clips and Eka WER by 3 points")
-    a.add_argument("--check", action="store_true", help="Parrotlet only: drop text the audio did not cause (grounding check, config/grounding.json)")
+    a.add_argument("--check", action="store_true", help="Parrotlet only: drop text the audio did not cause (silence and reverse grounding checks, config/grounding*.json)")
     a.add_argument("--english", action="store_true", help="add an English machine-translation column (reading aid, unchecked)"); a = a.parse_args()
     if (a.acd or a.check) and a.asr != "parrotlet": a.error("--acd and --check work with --asr parrotlet only")
     y, _ = librosa.load(a.audio, sr=SR, mono=True); r = transcribe(y, a.lang, a.asr, not a.no_guard, not a.no_roles, a.acd, a.english, a.check)

@@ -1,5 +1,5 @@
 """Thin wrappers around the off-the-shelf models. Nothing here is trained by us."""
-import json, os, subprocess, tempfile
+import json, os, re, subprocess, tempfile
 from pathlib import Path
 import numpy as np, soundfile as sf, torch, librosa
 from .data import ROOT, SR
@@ -36,6 +36,11 @@ def run_batches(clips, bs, fn):
     return out
 
 
+def words(t, lang):
+    """Words of a transcript line, tags such as <noise> removed (as in the evaluation scripts)."""
+    return N.normalize(re.sub(r"<[^>]*>|\[[^\]]*\]", " ", t), lang).split()
+
+
 class Parrotlet:
     """ekacare/parrotlet-a-2.5-pro. Same steps as the authors' `transcribe`, but batched.
 
@@ -45,14 +50,16 @@ class Parrotlet:
     acd > 0 turns on audio-contrastive decoding (ours, see _batch_acd); acd = 0 is the authors' decoding, unchanged.
     check = tau turns on the grounding check (ours): a clip's text is dropped if the audio barely raised its probability
     over silent audio (see _batch_acd); dropped texts are kept in self.dropped for the audit log.
+    check_rev = (tau_rev, min_words) adds the reverse check (ours): a line of at least min_words words is also dropped if it
+    is about as likely from the same audio played backwards (see reverse_grounding). Both thresholds come from tuning data.
     """
     name = "parrotlet"
 
-    def __init__(self, bs=8, acd=0.0, beta=0.1, check=None):
+    def __init__(self, bs=8, acd=0.0, beta=0.1, check=None, check_rev=None):
         from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer, WhisperFeatureExtractor
         p = M / "parrotlet"; self.bs = bs if not acd else max(1, bs // 2); self.acd, self.beta = acd, beta
         if acd: self.name = "parrotlet_acd"
-        self.check, self.dropped = check, []
+        self.check, self.check_rev, self.dropped = check, check_rev, []
         torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = True   # 2.7x faster, same text on 178 of 179 test clips
         self.fe = WhisperFeatureExtractor.from_pretrained(p / "encoder")
         # full precision, as in the authors' loader: half precision changed outputs on no-speech clips
@@ -136,12 +143,48 @@ class Parrotlet:
         txt = self.tok.batch_decode(gen, skip_special_tokens=True)
         return list(zip(txt, (gs / gn.clamp(min=1)).tolist())) if scores else txt
 
+    @torch.no_grad()
+    def _logp(self, x, texts):
+        """Teacher-forced log-probability of each text (its tokens + the end token) after the prompt embeddings x.
+        Raw log-softmax, no repetition penalty. Returns (sum, token count) per text."""
+        ids = [self.tok(t, add_special_tokens=False)["input_ids"] + [self.tok.eos_token_id] for t in texts]
+        B, L = len(ids), max(map(len, ids))
+        tok = torch.full((B, L), self.tok.pad_token_id, dtype=torch.long, device=DEV); m = torch.zeros(B, L, device=DEV)
+        for i, s in enumerate(ids): tok[i, :len(s)] = torch.tensor(s, device=DEV); m[i, :len(s)] = 1
+        X = torch.cat([x, self.dec.get_input_embeddings()(tok)], 1)
+        att = torch.cat([torch.ones(x.shape[:2], device=DEV), m], 1).long()
+        lg = self.dec(inputs_embeds=X, attention_mask=att).logits[:, x.shape[1] - 1:-1].float().log_softmax(-1)
+        return (lg.gather(2, tok[..., None])[..., 0] * m).sum(1), m.sum(1)
+
+    @torch.no_grad()
+    def reverse_grounding(self, cl, texts):
+        """Mean over each text's tokens (end token included) of log p(token | audio) - log p(token | the same audio played
+        backwards). Reversal keeps a sound's loudness and spectrum (a cough still sounds like a cough) but leaves no words,
+        so text that the sound prompted without anyone saying it scores near 0, while spoken words do not."""
+        a, n = self._logp(self._embed(cl), texts)
+        b, _ = self._logp(self._embed([np.ascontiguousarray(c[::-1]) for c in cl]), texts)
+        return ((a - b) / n).tolist()
+
     def __call__(self, clips, lang):
         if self.check is None: return run_batches(clips, self.bs, self._batch_acd if self.acd else self._batch)
         res = run_batches(clips, self.bs, lambda c: self._batch_acd(c, scores=True)); self.dropped = []
+        keep = [t.strip() for t, g in res]
         for i, (t, g) in enumerate(res):
-            if g < self.check and t.strip(): self.dropped.append(dict(clip=i, text=t.strip(), grounding=round(g, 2)))
-        return [t.strip() if g >= self.check else "" for t, g in res]
+            if g < self.check and keep[i]:
+                self.dropped.append(dict(clip=i, text=keep[i], grounding=round(g, 2), reason="the audio barely raised the probability "
+                                         f"of this text over silence (grounding {g:.2f} < {self.check})")); keep[i] = ""
+            elif g < self.check: keep[i] = ""
+        if self.check_rev:
+            tau, k = self.check_rev
+            idx = [i for i, t in enumerate(keep) if len(words(t, lang)) >= k]
+            for b in range(0, len(idx), self.bs):
+                jj = idx[b:b + self.bs]
+                for i, v in zip(jj, self.reverse_grounding([clips[i] for i in jj], [keep[i] for i in jj])):
+                    if v < tau:
+                        self.dropped.append(dict(clip=i, text=keep[i], grounding=round(v, 2), reason="the text was about as likely from "
+                                                 f"the same audio played backwards, so no spoken words carry it (reverse grounding {v:.2f} < {tau})"))
+                        keep[i] = ""
+        return keep
 
 
 class Whisper:

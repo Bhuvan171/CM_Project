@@ -1,0 +1,45 @@
+{
+ "tau_rev": 1.5055,
+ "min_words": 5,
+ "rule": "drop a line with at least min_words words whose mean log p(token | audio) - log p(token | audio reversed) is below tau_rev",
+ "chosen_on": "tuning data only: 150 no-speech dev clips, DiarBench dev recordings on true turns (scripts/15_reverse_check.py)",
+ "target": "at most 1% of real-speech tuning turns with words dropped; K from 1..5 removing the most no-speech tuning clips",
+ "grid": [
+  {
+   "K": 1,
+   "tau_rev": -2.7897,
+   "real_dropped": 32,
+   "real_turns": 3233,
+   "nospeech_removed": 8
+  },
+  {
+   "K": 2,
+   "tau_rev": -1.098,
+   "real_dropped": 32,
+   "real_turns": 3233,
+   "nospeech_removed": 9
+  },
+  {
+   "K": 3,
+   "tau_rev": 0.2448,
+   "real_dropped": 32,
+   "real_turns": 3233,
+   "nospeech_removed": 15
+  },
+  {
+   "K": 4,
+   "tau_rev": 0.9987,
+   "real_dropped": 32,
+   "real_turns": 3233,
+   "nospeech_removed": 21
+  },
+  {
+   "K": 5,
+   "tau_rev": 1.5055,
+   "real_dropped": 32,
+   "real_turns": 3233,
+   "nospeech_removed": 23
+  }
+ ],
+ "frozen": "2026-12-10 06:10:26"
+}
